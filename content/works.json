@@ -59,7 +59,8 @@
     "t": "Tourism film",
     "d": "Promotional film about tourism in Egypt"
    },
-   "feat": false
+   "feat": false,
+   "video": "assets/works/egypt-tourism.mp4"
   },
   {
    "cat": "ai",
@@ -72,7 +73,8 @@
     "t": "Investment opportunities promo",
     "d": "Promo video for investment opportunities in a tourism destination"
    },
-   "feat": false
+   "feat": false,
+   "video": "assets/works/baha-invest.mp4"
   },
   {
    "cat": "motion",
@@ -85,7 +87,8 @@
     "t": "Customer journey",
     "d": "Motion graphics series for the awareness, interest and decision stages"
    },
-   "feat": false
+   "feat": false,
+   "video": "assets/works/customer-journey.mp4"
   },
   {
    "cat": "edit",
@@ -98,7 +101,8 @@
     "t": "Travel promo reel",
     "d": "Short reel for travel programmes"
    },
-   "feat": false
+   "feat": false,
+   "video": "assets/works/travel-programs.mp4"
   },
   {
    "cat": "ai",
@@ -111,7 +115,8 @@
     "t": "Padel club promo",
     "d": "Promo for a padel club, made with AI."
    },
-   "feat": false
+   "feat": false,
+   "video": "assets/works/padel-club.mp4"
   },
   {
    "cat": "motion",
@@ -124,7 +129,8 @@
     "t": "Record player",
     "d": "Motion graphics with an animated record player"
    },
-   "feat": false
+   "feat": false,
+   "video": "assets/works/vinyl-player.mp4"
   },
   {
    "cat": "edit",
@@ -137,7 +143,8 @@
     "t": "The chess craft",
     "d": "Short film about making chess pieces"
    },
-   "feat": false
+   "feat": false,
+   "video": "assets/works/chess-craft.mp4"
   },
   {
    "cat": "ai",
@@ -150,7 +157,8 @@
     "t": "Product ad",
     "d": "Short vertical ad for a children's product"
    },
-   "feat": false
+   "feat": false,
+   "video": "assets/works/product-ad.mp4"
   }
  ]
 }
