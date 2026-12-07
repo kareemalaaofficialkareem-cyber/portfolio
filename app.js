@@ -20,9 +20,10 @@ function render(){
   document.getElementById("filters").innerHTML = ["all","edit","motion","ai"]
     .map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${t[c]}</button>`).join("");
   const cardHTML=(w,i)=>{
-    const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<video class="pv" muted loop playsinline preload="none" aria-hidden="true"></video><b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;
-    const inner = `<div class="thumb${w.video?' vid':''}">${media}</div><div class="meta"><em>${t[w.cat]}</em><h3>${w[lang].t}</h3><p>${w[lang].d}</p></div>`;
-    if(w.video) return `<button class="card${w.feat?" feat":""}" data-i="${i}">${inner}</button>`;
+    const play = !!(w.video||w.youtube);
+    const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<video class="pv" muted loop playsinline preload="none" aria-hidden="true"></video>':''}${play?'<b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;
+    const inner = `<div class="thumb${play?' vid':''}">${media}</div><div class="meta"><em>${t[w.cat]}</em><h3>${w[lang].t}</h3><p>${w[lang].d}</p></div>`;
+    if(play) return `<button class="card${w.feat?" feat":""}" data-i="${i}">${inner}</button>`;
     return w.link ? `<a class="card" href="${w.link}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card">${inner}</div>`;
   };
   document.getElementById("featured").innerHTML = WORKS.map((w,i)=>({w,i})).filter(o=>o.w.feat).map(({w,i})=>cardHTML(w,i)).join("");
@@ -49,16 +50,29 @@ function openEmbed(url,title){
   d.showModal();
 }
 document.getElementById("filmbtn").onclick=()=>openEmbed(REEL.embed||FILM_EMBED,T[lang].film_t);
+const ytId=u=>{u=String(u||"").trim();const m=u.match(/shorts\/([-\w]{6,})/)||u.match(/[?&]v=([-\w]{6,})/)||u.match(/youtu\.be\/([-\w]{6,})/)||u.match(/embed\/([-\w]{6,})/);return m?m[1]:""};
 function openVideo(w){
   const d=document.getElementById("dlg");
   d.classList.remove("film");
-  d.querySelector(".box").innerHTML=`<video src="${asset(w.video,"assets/works/")}" controls autoplay playsinline webkit-playsinline preload="metadata"></video><p>${w[lang].t}</p>`;
-  d.showModal();
-  const v=d.querySelector(".box video"); if(v){const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>{});}
+  const box=d.querySelector(".box");
+  if(w.video){
+    d.classList.remove("vert");
+    box.innerHTML=`<video src="${asset(w.video,"assets/works/")}" controls autoplay playsinline webkit-playsinline preload="metadata"></video><p>${w[lang].t}</p>`;
+    d.showModal();
+    const v=box.querySelector("video"); if(v){const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>{});}
+    return;
+  }
+  if(w.youtube){
+    const id=ytId(w.youtube);
+    if(!id) return;
+    d.classList.add("vert");
+    box.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="${w[lang].t}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><p>${w[lang].t}</p>`;
+    d.showModal();
+  }
 }
 const dlg=document.getElementById("dlg");
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.classList.contains("x"))dlg.close()});
-dlg.addEventListener("close",()=>{dlg.querySelector(".box").innerHTML="";dlg.classList.remove("film")});
+dlg.addEventListener("close",()=>{dlg.querySelector(".box").innerHTML="";dlg.classList.remove("film");dlg.classList.remove("vert")});
 document.getElementById("lang").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("lang",lang);render()};
 
 async function boot(){
