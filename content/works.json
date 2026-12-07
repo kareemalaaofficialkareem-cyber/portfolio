@@ -21,10 +21,24 @@
   },
   "items": [
     {
+      "image": "assets/works/heba-interview.jpg",
+      "video": "assets/works/heba-interview.mp4",
+      "cat": "edit",
+      "feat": true,
+      "ar": {
+        "t": "لقاء مع الدكتورة هبة السويدي",
+        "d": "مونتاج لقاء تلفزيوني مع د. هبة السويدي في برنامج أهل مصر، بين الاستوديو والمداخلات."
+      },
+      "en": {
+        "t": "Interview with Dr. Heba El-Sewedy",
+        "d": "Edit of a TV interview with Dr. Heba El-Sewedy on the Ahl Masr programme."
+      }
+    },
+    {
       "image": "assets/works/travel-reel.jpg",
       "video": "assets/works/travel-reel.mp4",
       "cat": "edit",
-      "feat": true,
+      "feat": false,
       "ar": {
         "t": "ريل عروض سفر",
         "d": "ريل عمودي سريع يجمع عروض سفر لوجهات متعددة، بلقطات جوية وبحرية وكروت عربية لكل وجهة."
