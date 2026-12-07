@@ -14,13 +14,13 @@ function render(){
   const pImg=document.querySelector(".about-grid .portrait img");if(pImg&&ABOUT.photo)pImg.src=asset(ABOUT.photo,"assets/");
   const fImg=document.querySelector("#filmbtn .thumb img");if(fImg&&FILM.film_poster)fImg.src=asset(FILM.film_poster,"assets/reel/");
   document.title = lang==="ar" ? "كريم علاء | Kareem Alaa" : "Kareem Alaa | كريم علاء";
-  document.getElementById("reel").innerHTML = REEL.embed ? `<iframe src="${REEL.embed}" allowfullscreen title="showreel"></iframe>` : (REEL.video ? `<video src="${REEL.video}" poster="${REEL.poster}" autoplay muted loop playsinline disablepictureinpicture></video>` : `<div class="ph big"><span>▶</span><small>${t.reelph}</small></div>`);
+  document.getElementById("reel").innerHTML = REEL.video ? `<video src="${asset(REEL.video,"assets/reel/")}" poster="${asset(REEL.poster,"assets/reel/")}" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true"></video>` : (REEL.embed ? `<iframe src="${REEL.embed}" allowfullscreen title="showreel"></iframe>` : `<div class="ph big"><span>▶</span><small>${t.reelph}</small></div>`);
   const fs=document.getElementById("ftype"), sel=fs.selectedIndex>=0?fs.selectedIndex:0;
   fs.innerHTML=t.types.map(x=>`<option>${x}</option>`).join(""); fs.selectedIndex=sel;
   document.getElementById("filters").innerHTML = ["all","edit","motion","ai"]
     .map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${t[c]}</button>`).join("");
   const cardHTML=(w,i)=>{
-    const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<video class="pv" muted loop playsinline preload="none"></video><b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;
+    const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<video class="pv" muted loop playsinline preload="none" aria-hidden="true"></video><b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;
     const inner = `<div class="thumb">${media}</div><div class="meta"><em>${t[w.cat]}</em><h3>${w[lang].t}</h3><p>${w[lang].d}</p></div>`;
     if(w.video) return `<button class="card${w.feat?" feat":""}" data-i="${i}">${inner}</button>`;
     return w.link ? `<a class="card" href="${w.link}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card">${inner}</div>`;
