@@ -1,0 +1,89 @@
+let T={ar:{},en:{}}, REEL={}, WORKS=[], FILM={}, ABOUT={};
+const driveEmbed=u=>{u=String(u||"").trim();const m=u.match(/drive\.google\.com\/file\/d\/([-\w]{10,})/)||u.match(/[?&]id=([-\w]{10,})/);return (m&&/drive\.google/.test(u))?"https://drive.google.com/file/d/"+m[1]+"/preview":u};
+const asset=(p,dir)=>{p=String(p||"").trim();if(!p)return "";if(/^(https?:)?\/\//.test(p))return p;if(p.charAt(0)==="/")p=p.slice(1);return p.indexOf("assets/")===0?p:dir+p};
+let lang = localStorage.getItem("lang") || "ar", cat = "all";
+const TH=new URLSearchParams(location.search).get("theme");if(TH)document.documentElement.dataset.theme=TH;
+const LG=new URLSearchParams(location.search).get("lang");if(LG)lang=LG;
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  document.getElementById("lang").textContent = lang==="ar" ? "EN" : "عربي";
+  const abImg=document.querySelector("[data-alt]");if(abImg)abImg.alt=t.alt_about;
+  const pImg=document.querySelector(".about-grid .portrait img");if(pImg&&ABOUT.photo)pImg.src=asset(ABOUT.photo,"assets/");
+  const fImg=document.querySelector("#filmbtn .thumb img");if(fImg&&FILM.film_poster)fImg.src=asset(FILM.film_poster,"assets/reel/");
+  document.title = lang==="ar" ? "كريم علاء | Kareem Alaa" : "Kareem Alaa | كريم علاء";
+  document.getElementById("reel").innerHTML = REEL.embed ? `<iframe src="${REEL.embed}" allowfullscreen title="showreel"></iframe>` : (REEL.video ? `<video src="${REEL.video}" poster="${REEL.poster}" autoplay muted loop playsinline disablepictureinpicture></video>` : `<div class="ph big"><span>▶</span><small>${t.reelph}</small></div>`);
+  const fs=document.getElementById("ftype"), sel=fs.selectedIndex>=0?fs.selectedIndex:0;
+  fs.innerHTML=t.types.map(x=>`<option>${x}</option>`).join(""); fs.selectedIndex=sel;
+  document.getElementById("filters").innerHTML = ["all","edit","motion","ai"]
+    .map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${t[c]}</button>`).join("");
+  const cardHTML=(w,i)=>{
+    const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<video class="pv" muted loop playsinline preload="none"></video><b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;
+    const inner = `<div class="thumb">${media}</div><div class="meta"><em>${t[w.cat]}</em><h3>${w[lang].t}</h3><p>${w[lang].d}</p></div>`;
+    if(w.video) return `<button class="card${w.feat?" feat":""}" data-i="${i}">${inner}</button>`;
+    return w.link ? `<a class="card" href="${w.link}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card">${inner}</div>`;
+  };
+  document.getElementById("featured").innerHTML = WORKS.map((w,i)=>({w,i})).filter(o=>o.w.feat).map(({w,i})=>cardHTML(w,i)).join("");
+  document.getElementById("grid").innerHTML = WORKS.map((w,i)=>({w,i})).filter(o=>!o.w.feat&&(cat==="all"||o.w.cat===cat)).map(({w,i})=>cardHTML(w,i)).join("");
+  /*OLDGRID
+    const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;
+    const inner = `<div class="thumb">${media}</div><div class="meta"><em>${t[w.cat]}</em><h3>${w[lang].t}</h3><p>${w[lang].d}</p></div>`;
+    if(w.video) return `<button class="card" data-i="${i}">${inner}</button>`;
+    return w.link ? `<a class="card" href="${w.link}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card">${inner}</div>`;
+  }).join("");*/
+  document.querySelectorAll("#featured button.card, #grid button.card").forEach(b=>b.onclick=()=>openVideo(WORKS[b.dataset.i]));
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches) document.querySelectorAll("button.card[data-i]").forEach(b=>{
+    const v=b.querySelector("video.pv"); if(!v) return;
+    b.addEventListener("mouseenter",()=>{ if(!v.src) v.src=asset(WORKS[b.dataset.i].video,"assets/works/"); v.classList.add("on"); v.play().catch(()=>{}); });
+    b.addEventListener("mouseleave",()=>{ v.pause(); v.classList.remove("on"); v.currentTime=0; });
+  });
+  document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;render()});
+}
+const FILM_EMBED="https://drive.google.com/file/d/1-pJxzWBAQ9TExLXJ7xM0W4c8gVDMx2rT/preview";
+function openEmbed(url,title){
+  const d=document.getElementById("dlg");
+  d.classList.add("film");
+  d.querySelector(".box").innerHTML=`<iframe src="${url}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${title}"></iframe><p>${title}</p>`;
+  d.showModal();
+}
+document.getElementById("filmbtn").onclick=()=>openEmbed(REEL.embed||FILM_EMBED,T[lang].film_t);
+function openVideo(w){
+  const d=document.getElementById("dlg");
+  d.classList.remove("film");
+  d.querySelector(".box").innerHTML=`<video src="${asset(w.video,"assets/works/")}" controls autoplay playsinline></video><p>${w[lang].t}</p>`;
+  d.showModal();
+}
+const dlg=document.getElementById("dlg");
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.classList.contains("x"))dlg.close()});
+dlg.addEventListener("close",()=>{dlg.querySelector(".box").innerHTML="";dlg.classList.remove("film")});
+document.getElementById("lang").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("lang",lang);render()};
+
+async function boot(){
+  const S=["hero","about","services","contact","works","film"];
+  try{
+    const d=await Promise.all(S.map(n=>fetch("content/"+n+".json").then(r=>{if(!r.ok)throw new Error("content/"+n+".json");return r.json()})));
+    const [hero,about,services,contact,works,film]=d;
+    ["ar","en"].forEach(l=>{T[l]=Object.assign({},hero[l],about[l],services[l],contact[l],works[l],film[l])});
+    WORKS=works.items||[];FILM=film;ABOUT=about;
+    REEL={embed:driveEmbed(film.embed),video:film.hero_video||"",poster:film.hero_poster||""};
+    render();
+  }catch(e){
+    console.error(e);
+    document.getElementById("top").insertAdjacentHTML("afterbegin",'<p style="padding:28px;text-align:center;font:inherit">تعذر تحميل محتوى الموقع.</p>');
+  }
+}
+boot();
+
+const cd=document.getElementById("cdlg"), cf=document.getElementById("cform");
+document.querySelectorAll("[data-open-form]").forEach(b=>b.onclick=()=>{document.getElementById("ferr").hidden=true;cd.showModal()});
+cd.addEventListener("click",e=>{if(e.target===cd||e.target.classList.contains("x"))cd.close()});
+cf.addEventListener("submit",e=>{
+  e.preventDefault();
+  const t=T[lang], n=cf.name.value.trim(), d=cf.details.value.trim(), er=document.getElementById("ferr");
+  if(!n||!d){er.textContent=t.f_err;er.hidden=false;return}
+  er.hidden=true;
+  const msg=`${t.wa_hi}\n${t.wa_n}: ${n}\n${t.wa_t}: ${cf.type.value}\n${t.wa_d}: ${d}`;
+  window.open("https://wa.me/201207537436?text="+encodeURIComponent(msg),"_blank","noopener");
+});
