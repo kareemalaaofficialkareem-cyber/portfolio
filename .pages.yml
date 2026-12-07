@@ -1,0 +1,265 @@
+# أعد تسمية هذا الملف إلى .pages.yml داخل المستودع (نقطة في الأول).
+# Pages CMS لا يقرأ إلا الاسم بالنقطة. المحتوى نفسه لا يتغير.
+# إعدادات محرر Pages CMS — انسخ الملف كما هو إلى جذر المستودع باسم .pages.yml
+media:
+  - name: works
+    label: صور وفيديوهات الأعمال
+    input: assets/works
+    output: assets/works
+    categories: [image, video]
+    rename: safe
+  - name: reel
+    label: الفيلم والواجهة
+    input: assets/reel
+    output: assets/reel
+    categories: [image, video]
+    rename: safe
+  - name: images
+    label: صور الموقع
+    input: assets
+    output: assets
+    categories: [image]
+    rename: safe
+
+content:
+  - name: hero
+    label: "الواجهة الرئيسية"
+    type: file
+    path: content/hero.json
+    fields:
+      - name: ar
+        label: عربي
+        type: object
+        fields:
+          - {name: nav_work, label: "زر أعمالي", type: string}
+          - {name: nav_about, label: "زر نبذة عني", type: string}
+          - {name: nav_services, label: "زر خدماتي", type: string}
+          - {name: nav_contact, label: "زر تواصل", type: string}
+          - {name: role, label: "المسمى المهني", type: string}
+          - {name: name, label: "الاسم", type: string}
+          - {name: lead, label: "الجملة التعريفية", type: text}
+          - {name: cta_work, label: "زر مشاهدة الأعمال", type: string}
+          - {name: cta_contact, label: "زر ابدأ مشروعك", type: string}
+      - name: en
+        label: English
+        type: object
+        fields:
+          - {name: nav_work, label: "زر أعمالي", type: string}
+          - {name: nav_about, label: "زر نبذة عني", type: string}
+          - {name: nav_services, label: "زر خدماتي", type: string}
+          - {name: nav_contact, label: "زر تواصل", type: string}
+          - {name: role, label: "المسمى المهني", type: string}
+          - {name: name, label: "الاسم", type: string}
+          - {name: lead, label: "الجملة التعريفية", type: text}
+          - {name: cta_work, label: "زر مشاهدة الأعمال", type: string}
+          - {name: cta_contact, label: "زر ابدأ مشروعك", type: string}
+  - name: film
+    label: "فيلم أثر والواجهة"
+    type: file
+    path: content/film.json
+    fields:
+      - name: embed
+        label: رابط فيلم أثر (Google Drive)
+        description: "الصق رابط المشاركة العادي؛ لو كان /view بيشتغل زي ما هو."
+        type: string
+      - name: film_poster
+        label: صورة غلاف الفيلم
+        type: image
+        options:
+          media: reel
+      - name: hero_video
+        label: فيديو خلفية الواجهة
+        type: file
+        options:
+          media: reel
+      - name: hero_poster
+        label: صورة خلفية الواجهة
+        type: image
+        options:
+          media: reel
+      - name: ar
+        label: عربي
+        type: object
+        fields:
+          - {name: film_t, label: "عنوان فيلم أثر", type: string}
+      - name: en
+        label: English
+        type: object
+        fields:
+          - {name: film_t, label: "عنوان فيلم أثر", type: string}
+  - name: works
+    label: "قسم الأعمال"
+    type: file
+    path: content/works.json
+    fields:
+      - name: ar
+        label: عربي
+        type: object
+        fields:
+          - {name: work_title, label: "عنوان قسم الأعمال", type: string}
+          - {name: all, label: "فلتر: الكل", type: string}
+          - {name: edit, label: "فلتر: مونتاج", type: string}
+          - {name: motion, label: "فلتر: موشن", type: string}
+          - {name: ai, label: "فلتر: AI", type: string}
+          - {name: reel, label: "كلمة داخل قسم الأعمال", type: string}
+          - {name: reelph, label: "نص بديل عند غياب الفيلم", type: string}
+          - {name: ph, label: "نص بديل لبطاقة بلا صورة", type: string}
+      - name: en
+        label: English
+        type: object
+        fields:
+          - {name: work_title, label: "عنوان قسم الأعمال", type: string}
+          - {name: all, label: "فلتر: الكل", type: string}
+          - {name: edit, label: "فلتر: مونتاج", type: string}
+          - {name: motion, label: "فلتر: موشن", type: string}
+          - {name: ai, label: "فلتر: AI", type: string}
+          - {name: reel, label: "كلمة داخل قسم الأعمال", type: string}
+          - {name: reelph, label: "نص بديل عند غياب الفيلم", type: string}
+          - {name: ph, label: "نص بديل لبطاقة بلا صورة", type: string}
+      - name: items
+        label: الأعمال
+        description: "اسحب العمل من مقبضه لتغيير الترتيب."
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - name: image
+            label: صورة الغلاف
+            type: image
+            options:
+              media: works
+          - name: video
+            label: الفيديو mp4
+            type: file
+            options:
+              media: works
+          - name: cat
+            label: النوع
+            type: select
+            options:
+              values: [edit, motion, ai]
+          - name: feat
+            label: يظهر كبيراً في الأعلى
+            type: boolean
+          - name: ar
+            label: عربي
+            type: object
+            fields:
+              - {name: t, label: العنوان, type: string}
+              - {name: d, label: الوصف, type: text}
+          - name: en
+            label: English
+            type: object
+            fields:
+              - {name: t, label: Title, type: string}
+              - {name: d, label: Description, type: text}
+  - name: about
+    label: "نبذة عني"
+    type: file
+    path: content/about.json
+    fields:
+      - name: photo
+        label: صورة القسم
+        type: image
+        options:
+          media: images
+      - name: ar
+        label: عربي
+        type: object
+        fields:
+          - {name: about_title, label: "عنوان النبذة", type: string}
+          - {name: alt_about, label: "وصف الصورة (لقارئ الشاشة)", type: string}
+          - {name: about_text, label: "نص النبذة", type: text}
+          - {name: f1k, label: "بطاقة 1: العنوان", type: string}
+          - {name: f1v, label: "بطاقة 1: القيمة", type: string}
+          - {name: f3k, label: "بطاقة 2: العنوان", type: string}
+          - {name: f3v, label: "بطاقة 2: القيمة", type: string}
+      - name: en
+        label: English
+        type: object
+        fields:
+          - {name: about_title, label: "عنوان النبذة", type: string}
+          - {name: alt_about, label: "وصف الصورة (لقارئ الشاشة)", type: string}
+          - {name: about_text, label: "نص النبذة", type: text}
+          - {name: f1k, label: "بطاقة 1: العنوان", type: string}
+          - {name: f1v, label: "بطاقة 1: القيمة", type: string}
+          - {name: f3k, label: "بطاقة 2: العنوان", type: string}
+          - {name: f3v, label: "بطاقة 2: القيمة", type: string}
+  - name: services
+    label: "الخدمات"
+    type: file
+    path: content/services.json
+    fields:
+      - name: ar
+        label: عربي
+        type: object
+        fields:
+          - {name: services_title, label: "عنوان الخدمات", type: string}
+          - {name: s1t, label: "الخدمة 1 — العنوان", type: string}
+          - {name: s1d, label: "الخدمة 1 — الوصف", type: text}
+          - {name: s2t, label: "الخدمة 2 — العنوان", type: string}
+          - {name: s2d, label: "الخدمة 2 — الوصف", type: text}
+          - {name: s3t, label: "الخدمة 3 — العنوان", type: string}
+          - {name: s3d, label: "الخدمة 3 — الوصف", type: text}
+          - {name: s4t, label: "الخدمة 4 — العنوان", type: string}
+          - {name: s4d, label: "الخدمة 4 — الوصف", type: text}
+          - {name: s5t, label: "الخدمة 5 — العنوان", type: string}
+          - {name: s5d, label: "الخدمة 5 — الوصف", type: text}
+      - name: en
+        label: English
+        type: object
+        fields:
+          - {name: services_title, label: "عنوان الخدمات", type: string}
+          - {name: s1t, label: "الخدمة 1 — العنوان", type: string}
+          - {name: s1d, label: "الخدمة 1 — الوصف", type: text}
+          - {name: s2t, label: "الخدمة 2 — العنوان", type: string}
+          - {name: s2d, label: "الخدمة 2 — الوصف", type: text}
+          - {name: s3t, label: "الخدمة 3 — العنوان", type: string}
+          - {name: s3d, label: "الخدمة 3 — الوصف", type: text}
+          - {name: s4t, label: "الخدمة 4 — العنوان", type: string}
+          - {name: s4d, label: "الخدمة 4 — الوصف", type: text}
+          - {name: s5t, label: "الخدمة 5 — العنوان", type: string}
+          - {name: s5d, label: "الخدمة 5 — الوصف", type: text}
+  - name: contact
+    label: "التواصل والنموذج"
+    type: file
+    path: content/contact.json
+    fields:
+      - name: ar
+        label: عربي
+        type: object
+        fields:
+          - {name: contact_title, label: "عنوان التواصل", type: string}
+          - {name: contact_text, label: "نص التواصل", type: text}
+          - {name: cta_form, label: "زر نموذج التواصل", type: string}
+          - {name: f_title, label: "نموذج: العنوان", type: string}
+          - {name: f_name, label: "نموذج: حقل الاسم", type: string}
+          - {name: f_type, label: "نموذج: حقل نوع العمل", type: string}
+          - {name: f_details, label: "نموذج: حقل التفاصيل", type: string}
+          - {name: f_send, label: "نموذج: زر الإرسال", type: string}
+          - {name: f_note, label: "نموذج: ملاحظة أسفل الزر", type: text}
+          - {name: f_err, label: "نموذج: رسالة الخطأ", type: string}
+          - {name: types, label: "نموذج: خيارات نوع العمل", type: string, list: true}
+          - {name: wa_hi, label: "رسالة واتساب: الترحيب", type: text}
+          - {name: wa_n, label: "رسالة واتساب: الاسم", type: string}
+          - {name: wa_t, label: "رسالة واتساب: النوع", type: string}
+          - {name: wa_d, label: "رسالة واتساب: التفاصيل", type: text}
+      - name: en
+        label: English
+        type: object
+        fields:
+          - {name: contact_title, label: "عنوان التواصل", type: string}
+          - {name: contact_text, label: "نص التواصل", type: text}
+          - {name: cta_form, label: "زر نموذج التواصل", type: string}
+          - {name: f_title, label: "نموذج: العنوان", type: string}
+          - {name: f_name, label: "نموذج: حقل الاسم", type: string}
+          - {name: f_type, label: "نموذج: حقل نوع العمل", type: string}
+          - {name: f_details, label: "نموذج: حقل التفاصيل", type: string}
+          - {name: f_send, label: "نموذج: زر الإرسال", type: string}
+          - {name: f_note, label: "نموذج: ملاحظة أسفل الزر", type: text}
+          - {name: f_err, label: "نموذج: رسالة الخطأ", type: string}
+          - {name: types, label: "نموذج: خيارات نوع العمل", type: string, list: true}
+          - {name: wa_hi, label: "رسالة واتساب: الترحيب", type: text}
+          - {name: wa_n, label: "رسالة واتساب: الاسم", type: string}
+          - {name: wa_t, label: "رسالة واتساب: النوع", type: string}
+          - {name: wa_d, label: "رسالة واتساب: التفاصيل", type: text}
