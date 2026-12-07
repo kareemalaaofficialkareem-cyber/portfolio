@@ -1,359 +1,374 @@
 {
- "ar": {
-  "work_title": "أعمالي",
-  "all": "الكل",
-  "edit": "مونتاج",
-  "motion": "موشن",
-  "ai": "AI",
-  "reel": "شاهد الشوريل",
-  "reelph": "مكان الشوريل",
-  "ph": "مكان صورة العمل"
- },
- "en": {
-  "work_title": "My work",
-  "all": "All",
-  "edit": "Editing",
-  "motion": "Motion",
-  "ai": "AI",
-  "reel": "Watch the showreel",
-  "reelph": "Showreel here",
-  "ph": "Project image here"
- },
- "items": [
-  {
-   "feat": true,
-   "cat": "edit",
-   "image": "assets/works/travel-reel.jpg",
-   "video": "assets/works/travel-reel.mp4",
-   "ar": {
-    "t": "ريل عروض سفر",
-    "d": "ريل عمودي سريع يجمع عروض سفر لوجهات متعددة، بلقطات جوية وبحرية وكروت عربية لكل وجهة."
-   },
-   "en": {
-    "t": "Travel offers reel",
-    "d": "A fast vertical reel of travel offers across several destinations, with aerial and underwater shots and Arabic title cards for each."
-   }
+  "ar": {
+    "work_title": "أعمالي",
+    "all": "الكل",
+    "edit": "مونتاج",
+    "motion": "موشن",
+    "ai": "AI",
+    "reel": "شاهد الشوريل",
+    "reelph": "مكان الشوريل",
+    "ph": "مكان صورة العمل"
   },
-  {
-   "feat": true,
-   "cat": "motion",
-   "image": "assets/works/compound.jpg",
-   "video": "assets/works/compound.mp4",
-   "ar": {
-    "t": "مشروع كومباوند تجاري",
-    "d": "عرض ثلاثي الأبعاد لمشروع كومباوند تجاري: واجهات زجاجية وخطوط بيضاء منحنية، ومحلات على الدور الأرضي، وحركة كاميرا هادئة تعرض المبنى من عدة زوايا."
-   },
-   "en": {
-    "t": "Commercial compound project",
-    "d": "3D visualisation of a commercial compound: glass facades, white curved bands, ground-floor retail and calm camera moves showing the building from several angles."
-   }
+  "en": {
+    "work_title": "My work",
+    "all": "All",
+    "edit": "Editing",
+    "motion": "Motion",
+    "ai": "AI",
+    "reel": "Watch the showreel",
+    "reelph": "Showreel here",
+    "ph": "Project image here"
   },
-  {
-   "cat": "edit",
-   "image": "assets/works/egypt.jpg",
-   "ar": {
-    "t": "فيلم سياحي",
-    "d": "فيلم ترويجي عن السياحة في مصر"
-   },
-   "en": {
-    "t": "Tourism film",
-    "d": "Promotional film about tourism in Egypt"
-   },
-   "feat": false,
-   "video": "assets/works/egypt-tourism.mp4"
-  },
-  {
-   "cat": "ai",
-   "image": "assets/works/baha.jpg",
-   "ar": {
-    "t": "إعلان فرص استثمارية",
-    "d": "فيديو ترويجي لفرص استثمارية في وجهة سياحية"
-   },
-   "en": {
-    "t": "Investment opportunities promo",
-    "d": "Promo video for investment opportunities in a tourism destination"
-   },
-   "feat": false,
-   "video": "assets/works/baha-invest.mp4"
-  },
-  {
-   "cat": "motion",
-   "image": "assets/works/funnel.jpg",
-   "ar": {
-    "t": "مسار العميل",
-    "d": "سلسلة موشن جرافيك لمراحل الوعي والاهتمام والقرار"
-   },
-   "en": {
-    "t": "Customer journey",
-    "d": "Motion graphics series for the awareness, interest and decision stages"
-   },
-   "feat": false,
-   "video": "assets/works/customer-journey.mp4"
-  },
-  {
-   "cat": "edit",
-   "image": "assets/works/travel.jpg",
-   "ar": {
-    "t": "ريل إعلاني للسفر",
-    "d": "ريل قصير لبرامج سياحية"
-   },
-   "en": {
-    "t": "Travel promo reel",
-    "d": "Short reel for travel programmes"
-   },
-   "feat": false,
-   "video": "assets/works/travel-programs.mp4"
-  },
-  {
-   "cat": "ai",
-   "image": "assets/works/padel.jpg",
-   "ar": {
-    "t": "إعلان نادي البادل",
-    "d": "إعلان ترويجي لنادي البادل، تم إنتاجه بالذكاء الاصطناعي."
-   },
-   "en": {
-    "t": "Padel club promo",
-    "d": "Promo for a padel club, made with AI."
-   },
-   "feat": false,
-   "video": "assets/works/padel-club.mp4"
-  },
-  {
-   "cat": "motion",
-   "image": "assets/works/vinyl.jpg",
-   "ar": {
-    "t": "مشغّل الأسطوانات",
-    "d": "موشن جرافيك بتصميم مشغّل أسطوانات متحرك"
-   },
-   "en": {
-    "t": "Record player",
-    "d": "Motion graphics with an animated record player"
-   },
-   "feat": false,
-   "video": "assets/works/vinyl-player.mp4"
-  },
-  {
-   "cat": "edit",
-   "image": "assets/works/chess.jpg",
-   "ar": {
-    "t": "حِرفة الشطرنج",
-    "d": "فيلم قصير عن صناعة قطع الشطرنج"
-   },
-   "en": {
-    "t": "The chess craft",
-    "d": "Short film about making chess pieces"
-   },
-   "feat": false,
-   "video": "assets/works/chess-craft.mp4"
-  },
-  {
-   "cat": "ai",
-   "image": "assets/works/perfume.jpg",
-   "ar": {
-    "t": "إعلان منتج",
-    "d": "إعلان قصير لمنتج أطفال بصيغة عمودية"
-   },
-   "en": {
-    "t": "Product ad",
-    "d": "Short vertical ad for a children's product"
-   },
-   "feat": false,
-   "video": "assets/works/product-ad.mp4"
-  },
-  {
-   "cat": "motion",
-   "image": "assets/works/store-app-1.jpg",
-   "video": "assets/works/store-app-1.mp4",
-   "ar": {
-    "t": "موشن متجر إلكتروني ١",
-    "d": "موشن جرافيك لمتجر إلكتروني: خطوات تجهيز المتجر، ثم تقارير شهرية مفصلة للمبيعات."
-   },
-   "en": {
-    "t": "E-commerce motion 1",
-    "d": "Motion graphics for an e-commerce app: setting up the store, then detailed monthly sales reports."
-   }
-  },
-  {
-   "cat": "motion",
-   "image": "assets/works/store-app-2.jpg",
-   "video": "assets/works/store-app-2.mp4",
-   "ar": {
-    "t": "موشن متجر إلكتروني ٢",
-    "d": "نسخة ثانية من الفكرة نفسها: أيقونات المتجر والتقارير الشهرية بحركة أهدأ."
-   },
-   "en": {
-    "t": "E-commerce motion 2",
-    "d": "A second version of the same idea: store icons and monthly reports with calmer motion."
-   }
-  },
-  {
-   "cat": "motion",
-   "image": "assets/works/store-app-3.jpg",
-   "video": "assets/works/store-app-3.mp4",
-   "ar": {
-    "t": "موشن متجر إلكتروني ٣",
-    "d": "نسخة ثالثة على خلفية زرقاء، بأيقونات مبسطة تتحرك بالترتيب."
-   },
-   "en": {
-    "t": "E-commerce motion 3",
-    "d": "Third version on a blue background, with simplified icons moving in sequence."
-   }
-  },
-  {
-   "cat": "motion",
-   "image": "assets/works/black-friday-1.jpg",
-   "video": "assets/works/black-friday-1.mp4",
-   "ar": {
-    "t": "إعلان بلاك فرايدي ١",
-    "d": "إعلان موشن للبلاك فرايدي: مغناطيس يجذب الزوار ويحوّلهم لعملاء دائمين، مع مقارنة بين القاهرة وجدة."
-   },
-   "en": {
-    "t": "Black Friday ad 1",
-    "d": "Motion ad for Black Friday: a magnet pulling visitors in and turning them into repeat customers, with a Cairo and Jeddah comparison."
-   }
-  },
-  {
-   "cat": "motion",
-   "image": "assets/works/black-friday-2.jpg",
-   "video": "assets/works/black-friday-2.mp4",
-   "ar": {
-    "t": "إعلان بلاك فرايدي ٢",
-    "d": "نسخة ثانية من إعلان البلاك فرايدي: هدية وزوار يتحولون لعملاء دائمين في رأس السنة."
-   },
-   "en": {
-    "t": "Black Friday ad 2",
-    "d": "Second version: a gift box and visitors turning into repeat customers at year end."
-   }
-  },
-  {
-   "cat": "motion",
-   "image": "assets/works/music-player-1.jpg",
-   "video": "assets/works/music-player-1.mp4",
-   "ar": {
-    "t": "موشن مشغّل موسيقى ١",
-    "d": "أسطوانة ملوّنة تدور داخل إطار جهاز، مع شريط تقدم وأزرار تحكم."
-   },
-   "en": {
-    "t": "Music player motion 1",
-    "d": "A coloured record spinning inside a device frame, with a progress bar and controls."
-   }
-  },
-  {
-   "cat": "motion",
-   "image": "assets/works/music-player-2.jpg",
-   "video": "assets/works/music-player-2.mp4",
-   "ar": {
-    "t": "موشن مشغّل موسيقى ٢",
-    "d": "نسخة ثانية: الأسطوانة داخل إطار أبيض على خلفية سحابية فاتحة."
-   },
-   "en": {
-    "t": "Music player motion 2",
-    "d": "Second version: the record in a white frame against a pale sky."
-   }
-  },
-  {
-   "cat": "motion",
-   "image": "assets/works/music-player-3.jpg",
-   "video": "assets/works/music-player-3.mp4",
-   "ar": {
-    "t": "موشن مشغّل موسيقى ٣",
-    "d": "نسخة ثالثة: أسطوانة وميكروفون استوديو مع أزرار تحكم."
-   },
-   "en": {
-    "t": "Music player motion 3",
-    "d": "Third version: a record and a studio microphone with playback controls."
-   }
-  },
-  {
-   "cat": "motion",
-   "image": "assets/works/music-player-4.jpg",
-   "video": "assets/works/music-player-4.mp4",
-   "ar": {
-    "t": "موشن مشغّل موسيقى ٤",
-    "d": "نسخة رابعة: أسطوانة سوداء كبيرة على خلفية زرقاء فاتحة مع شريط تحكم."
-   },
-   "en": {
-    "t": "Music player motion 4",
-    "d": "Fourth version: a large black record on a pale blue background with a control bar."
-   }
-  },
-  {
-   "cat": "edit",
-   "image": "assets/works/showreel.jpg",
-   "video": "assets/works/showreel.mp4",
-   "ar": {
-    "t": "ريل استعراضي",
-    "d": "ريل قصير يجمع لقطات من مشاريع مختلفة، من الداخل المعماري إلى تقديم الاستوديو."
-   },
-   "en": {
-    "t": "Showreel",
-    "d": "A short reel mixing shots from different projects, from architectural interiors to studio presenting."
-   }
-  },
-  {
-   "cat": "edit",
-   "image": "assets/works/london-trip.jpg",
-   "video": "assets/works/london-trip.mp4",
-   "ar": {
-    "t": "عرض رحلات لندن",
-    "d": "إعلان سياحي لرحلات لندن: لقطات جوية للمعالم مع بطاقة عرض الرحلة."
-   },
-   "en": {
-    "t": "London trip offer",
-    "d": "Travel ad for London trips: aerial shots of the landmarks with a trip offer card."
-   }
-  },
-  {
-   "cat": "edit",
-   "image": "assets/works/mall-eid.jpg",
-   "video": "assets/works/mall-eid.mp4",
-   "ar": {
-    "t": "أجواء العيد في المول",
-    "d": "إعلان لمول تجاري في العيد: لقطات داخلية ودعوة للاستمتاع بأجواء العيد والتسوق."
-   },
-   "en": {
-    "t": "Eid at the mall",
-    "d": "Ad for a shopping mall at Eid: interior shots and an invitation to enjoy the Eid atmosphere and the shopping."
-   }
-  },
-  {
-   "cat": "edit",
-   "image": "assets/works/octagon.jpg",
-   "video": "assets/works/octagon.mp4",
-   "ar": {
-    "t": "حدائق الأوكتاجون",
-    "d": "فيلم ترويجي لمشروع الأوكتاجون: لقطات جوية للحدائق ومشاهد من الداخل."
-   },
-   "en": {
-    "t": "Octagon gardens",
-    "d": "Promo film for the Octagon development: aerial shots of the gardens and scenes from inside."
-   }
-  },
-  {
-   "cat": "edit",
-   "image": "assets/works/thaat-film.jpg",
-   "video": "assets/works/thaat-film.mp4",
-   "ar": {
-    "t": "حلقة حوارية",
-    "d": "حلقة حوارية مصوّرة داخل مكان مغلق، بكاميرا واحدة وكابشن عربي على الشاشة."
-   },
-   "en": {
-    "t": "Filmed talk",
-    "d": "A filmed talk episode shot indoors on a single camera, with Arabic captions on screen."
-   }
-  },
-  {
-   "cat": "edit",
-   "image": "assets/works/corridor-test.jpg",
-   "video": "assets/works/corridor-test.mp4",
-   "ar": {
-    "t": "لقطات اختبارية",
-    "d": "لقطات كاميرا داخل ممر أحد المشاريع، مونتاج قصير."
-   },
-   "en": {
-    "t": "Test footage",
-    "d": "Camera test shots in a project corridor, short edit."
-   }
-  }
- ]
+  "items": [
+    {
+      "image": "assets/works/travel-reel.jpg",
+      "video": "assets/works/travel-reel.mp4",
+      "cat": "edit",
+      "feat": true,
+      "ar": {
+        "t": "ريل عروض سفر",
+        "d": "ريل عمودي سريع يجمع عروض سفر لوجهات متعددة، بلقطات جوية وبحرية وكروت عربية لكل وجهة."
+      },
+      "en": {
+        "t": "Travel offers reel",
+        "d": "A fast vertical reel of travel offers across several destinations, with aerial and underwater shots and Arabic title cards for each."
+      }
+    },
+    {
+      "image": "assets/works/compound.jpg",
+      "video": "assets/works/compound.mp4",
+      "cat": "motion",
+      "feat": true,
+      "ar": {
+        "t": "مشروع كومباوند تجاري 3D",
+        "d": "عرض ثلاثي الأبعاد لمشروع كومباوند تجاري: واجهات زجاجية وخطوط بيضاء منحنية، ومحلات على الدور الأرضي، وحركة كاميرا هادئة تعرض المبنى من عدة زوايا."
+      },
+      "en": {
+        "t": "Commercial compound project",
+        "d": "3D visualisation of a commercial compound: glass facades, white curved bands, ground-floor retail and calm camera moves showing the building from several angles."
+      }
+    },
+    {
+      "image": "assets/works/egypt.jpg",
+      "video": "assets/works/egypt-tourism.mp4",
+      "cat": "edit",
+      "feat": false,
+      "ar": {
+        "t": "فيلم سياحي",
+        "d": "فيلم ترويجي عن السياحة في مصر"
+      },
+      "en": {
+        "t": "Tourism film",
+        "d": "Promotional film about tourism in Egypt"
+      }
+    },
+    {
+      "image": "assets/works/baha.jpg",
+      "video": "assets/works/baha-invest.mp4",
+      "cat": "ai",
+      "feat": false,
+      "ar": {
+        "t": "إعلان فرص استثمارية",
+        "d": "فيديو ترويجي لفرص استثمارية في وجهة سياحية"
+      },
+      "en": {
+        "t": "Investment opportunities promo",
+        "d": "Promo video for investment opportunities in a tourism destination"
+      }
+    },
+    {
+      "image": "assets/works/funnel.jpg",
+      "video": "assets/works/customer-journey.mp4",
+      "cat": "motion",
+      "feat": false,
+      "ar": {
+        "t": "مسار العميل",
+        "d": "سلسلة موشن جرافيك لمراحل الوعي والاهتمام والقرار"
+      },
+      "en": {
+        "t": "Customer journey",
+        "d": "Motion graphics series for the awareness, interest and decision stages"
+      }
+    },
+    {
+      "image": "assets/works/travel.jpg",
+      "video": "assets/works/travel-programs.mp4",
+      "cat": "edit",
+      "feat": false,
+      "ar": {
+        "t": "ريل إعلاني للسفر",
+        "d": "ريل قصير لبرامج سياحية"
+      },
+      "en": {
+        "t": "Travel promo reel",
+        "d": "Short reel for travel programmes"
+      }
+    },
+    {
+      "image": "assets/works/padel.jpg",
+      "video": "assets/works/padel-club.mp4",
+      "cat": "ai",
+      "feat": false,
+      "ar": {
+        "t": "إعلان نادي البادل",
+        "d": "إعلان ترويجي لنادي البادل، تم إنتاجه بالذكاء الاصطناعي."
+      },
+      "en": {
+        "t": "Padel club promo",
+        "d": "Promo for a padel club, made with AI."
+      }
+    },
+    {
+      "image": "assets/works/vinyl.jpg",
+      "video": "assets/works/vinyl-player.mp4",
+      "cat": "motion",
+      "feat": false,
+      "ar": {
+        "t": "مشغّل الأسطوانات",
+        "d": "موشن جرافيك بتصميم مشغّل أسطوانات متحرك"
+      },
+      "en": {
+        "t": "Record player",
+        "d": "Motion graphics with an animated record player"
+      }
+    },
+    {
+      "image": "assets/works/chess.jpg",
+      "video": "assets/works/chess-craft.mp4",
+      "cat": "edit",
+      "feat": false,
+      "ar": {
+        "t": "حِرفة الشطرنج",
+        "d": "فيلم قصير عن صناعة قطع الشطرنج"
+      },
+      "en": {
+        "t": "The chess craft",
+        "d": "Short film about making chess pieces"
+      }
+    },
+    {
+      "image": "assets/works/perfume.jpg",
+      "video": "assets/works/product-ad.mp4",
+      "cat": "ai",
+      "feat": false,
+      "ar": {
+        "t": "إعلان منتج",
+        "d": "إعلان قصير لمنتج أطفال بصيغة عمودية"
+      },
+      "en": {
+        "t": "Product ad",
+        "d": "Short vertical ad for a children's product"
+      }
+    },
+    {
+      "image": "assets/works/store-app-1.jpg",
+      "video": "assets/works/store-app-1.mp4",
+      "cat": "motion",
+      "feat": false,
+      "ar": {
+        "t": "موشن متجر إلكتروني ١",
+        "d": "موشن جرافيك لمتجر إلكتروني: خطوات تجهيز المتجر، ثم تقارير شهرية مفصلة للمبيعات."
+      },
+      "en": {
+        "t": "E-commerce motion 1",
+        "d": "Motion graphics for an e-commerce app: setting up the store, then detailed monthly sales reports."
+      }
+    },
+    {
+      "image": "assets/works/store-app-2.jpg",
+      "video": "assets/works/store-app-2.mp4",
+      "cat": "motion",
+      "feat": false,
+      "ar": {
+        "t": "موشن متجر إلكتروني ٢",
+        "d": "نسخة ثانية من الفكرة نفسها: أيقونات المتجر والتقارير الشهرية بحركة أهدأ."
+      },
+      "en": {
+        "t": "E-commerce motion 2",
+        "d": "A second version of the same idea: store icons and monthly reports with calmer motion."
+      }
+    },
+    {
+      "image": "assets/works/store-app-3.jpg",
+      "video": "assets/works/store-app-3.mp4",
+      "cat": "motion",
+      "feat": false,
+      "ar": {
+        "t": "موشن متجر إلكتروني ٣",
+        "d": "نسخة ثالثة على خلفية زرقاء، بأيقونات مبسطة تتحرك بالترتيب."
+      },
+      "en": {
+        "t": "E-commerce motion 3",
+        "d": "Third version on a blue background, with simplified icons moving in sequence."
+      }
+    },
+    {
+      "image": "assets/works/black-friday-1.jpg",
+      "video": "assets/works/black-friday-1.mp4",
+      "cat": "motion",
+      "feat": false,
+      "ar": {
+        "t": "إعلان بلاك فرايدي ١",
+        "d": "إعلان موشن للبلاك فرايدي: مغناطيس يجذب الزوار ويحوّلهم لعملاء دائمين، مع مقارنة بين القاهرة وجدة."
+      },
+      "en": {
+        "t": "Black Friday ad 1",
+        "d": "Motion ad for Black Friday: a magnet pulling visitors in and turning them into repeat customers, with a Cairo and Jeddah comparison."
+      }
+    },
+    {
+      "image": "assets/works/black-friday-2.jpg",
+      "video": "assets/works/black-friday-2.mp4",
+      "cat": "motion",
+      "feat": false,
+      "ar": {
+        "t": "إعلان بلاك فرايدي ٢",
+        "d": "نسخة ثانية من إعلان البلاك فرايدي: هدية وزوار يتحولون لعملاء دائمين في رأس السنة."
+      },
+      "en": {
+        "t": "Black Friday ad 2",
+        "d": "Second version: a gift box and visitors turning into repeat customers at year end."
+      }
+    },
+    {
+      "image": "assets/works/music-player-1.jpg",
+      "video": "assets/works/music-player-1.mp4",
+      "cat": "motion",
+      "feat": false,
+      "ar": {
+        "t": "موشن مشغّل موسيقى ١",
+        "d": "أسطوانة ملوّنة تدور داخل إطار جهاز، مع شريط تقدم وأزرار تحكم."
+      },
+      "en": {
+        "t": "Music player motion 1",
+        "d": "A coloured record spinning inside a device frame, with a progress bar and controls."
+      }
+    },
+    {
+      "image": "assets/works/music-player-2.jpg",
+      "video": "assets/works/music-player-2.mp4",
+      "cat": "motion",
+      "feat": false,
+      "ar": {
+        "t": "موشن مشغّل موسيقى ٢",
+        "d": "نسخة ثانية: الأسطوانة داخل إطار أبيض على خلفية سحابية فاتحة."
+      },
+      "en": {
+        "t": "Music player motion 2",
+        "d": "Second version: the record in a white frame against a pale sky."
+      }
+    },
+    {
+      "image": "assets/works/music-player-3.jpg",
+      "video": "assets/works/music-player-3.mp4",
+      "cat": "motion",
+      "feat": false,
+      "ar": {
+        "t": "موشن مشغّل موسيقى ٣",
+        "d": "نسخة ثالثة: أسطوانة وميكروفون استوديو مع أزرار تحكم."
+      },
+      "en": {
+        "t": "Music player motion 3",
+        "d": "Third version: a record and a studio microphone with playback controls."
+      }
+    },
+    {
+      "image": "assets/works/music-player-4.jpg",
+      "video": "assets/works/music-player-4.mp4",
+      "cat": "motion",
+      "feat": false,
+      "ar": {
+        "t": "موشن مشغّل موسيقى ٤",
+        "d": "نسخة رابعة: أسطوانة سوداء كبيرة على خلفية زرقاء فاتحة مع شريط تحكم."
+      },
+      "en": {
+        "t": "Music player motion 4",
+        "d": "Fourth version: a large black record on a pale blue background with a control bar."
+      }
+    },
+    {
+      "image": "assets/works/showreel.jpg",
+      "video": "assets/works/showreel.mp4",
+      "cat": "edit",
+      "feat": false,
+      "ar": {
+        "t": "ريل استعراضي",
+        "d": "ريل قصير يجمع لقطات من مشاريع مختلفة، من الداخل المعماري إلى تقديم الاستوديو."
+      },
+      "en": {
+        "t": "Showreel",
+        "d": "A short reel mixing shots from different projects, from architectural interiors to studio presenting."
+      }
+    },
+    {
+      "image": "assets/works/london-trip.jpg",
+      "video": "assets/works/london-trip.mp4",
+      "cat": "edit",
+      "feat": false,
+      "ar": {
+        "t": "عرض رحلات لندن",
+        "d": "إعلان سياحي لرحلات لندن: لقطات جوية للمعالم مع بطاقة عرض الرحلة."
+      },
+      "en": {
+        "t": "London trip offer",
+        "d": "Travel ad for London trips: aerial shots of the landmarks with a trip offer card."
+      }
+    },
+    {
+      "image": "assets/works/mall-eid.jpg",
+      "video": "assets/works/mall-eid.mp4",
+      "cat": "edit",
+      "feat": false,
+      "ar": {
+        "t": "أجواء العيد في المول",
+        "d": "إعلان لمول تجاري في العيد: لقطات داخلية ودعوة للاستمتاع بأجواء العيد والتسوق."
+      },
+      "en": {
+        "t": "Eid at the mall",
+        "d": "Ad for a shopping mall at Eid: interior shots and an invitation to enjoy the Eid atmosphere and the shopping."
+      }
+    },
+    {
+      "image": "assets/works/octagon.jpg",
+      "video": "assets/works/octagon.mp4",
+      "cat": "edit",
+      "feat": false,
+      "ar": {
+        "t": "حدائق الأوكتاجون",
+        "d": "فيلم ترويجي لمشروع الأوكتاجون: لقطات جوية للحدائق ومشاهد من الداخل."
+      },
+      "en": {
+        "t": "Octagon gardens",
+        "d": "Promo film for the Octagon development: aerial shots of the gardens and scenes from inside."
+      }
+    },
+    {
+      "image": "assets/works/thaat-film.jpg",
+      "video": "assets/works/thaat-film.mp4",
+      "cat": "edit",
+      "feat": false,
+      "ar": {
+        "t": "حلقة حوارية",
+        "d": "حلقة حوارية مصوّرة داخل مكان مغلق، بكاميرا واحدة وكابشن عربي على الشاشة."
+      },
+      "en": {
+        "t": "Filmed talk",
+        "d": "A filmed talk episode shot indoors on a single camera, with Arabic captions on screen."
+      }
+    },
+    {
+      "image": "assets/works/corridor-test.jpg",
+      "video": "assets/works/corridor-test.mp4",
+      "cat": "edit",
+      "feat": false,
+      "ar": {
+        "t": "لقطات اختبارية",
+        "d": "لقطات كاميرا داخل ممر أحد المشاريع، مونتاج قصير."
+      },
+      "en": {
+        "t": "Test footage",
+        "d": "Camera test shots in a project corridor, short edit."
+      }
+    }
+  ]
 }
