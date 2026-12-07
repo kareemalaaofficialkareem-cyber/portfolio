@@ -81,7 +81,7 @@ document.getElementById("lang").onclick=()=>{lang=lang==="ar"?"en":"ar";localSto
 async function boot(){
   const S=["hero","about","services","contact","works","film"];
   try{
-    const d=await Promise.all(S.map(n=>fetch("content/"+n+".json").then(r=>{if(!r.ok)throw new Error("content/"+n+".json");return r.json()})));
+    const d=await Promise.all(S.map(n=>fetch("content/"+n+".json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("content/"+n+".json");return r.json()})));
     const [hero,about,services,contact,works,film]=d;
     ["ar","en"].forEach(l=>{T[l]=Object.assign({},hero[l],about[l],services[l],contact[l],works[l],film[l])});
     WORKS=works.items||[];FILM=film;ABOUT=about;
