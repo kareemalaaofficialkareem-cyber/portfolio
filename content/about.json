@@ -1,0 +1,21 @@
+{
+ "photo": "assets/about-table.jpg",
+ "ar": {
+  "about_title": "نبذة عني",
+  "alt_about": "كريم علاء جالساً على ترابيزة",
+  "about_text": "أنا كريم علاء، أخصائي إنتاج وسائط رقمية. أصوّر وأُنتج وأصمّم موشن جرافيك لعلامات تجارية وقنوات يوتيوب في مصر والخليج، وأهتم بأن يكون العمل نظيفاً ويوصل الفكرة بسرعة.",
+  "f1k": "التخصص",
+  "f1v": "إنتاج وسائط رقمية",
+  "f3k": "السوق",
+  "f3v": "مصر والخليج"
+ },
+ "en": {
+  "about_title": "About me",
+  "alt_about": "Kareem Alaa seated at a table",
+  "about_text": "I'm Kareem Alaa, a digital media production specialist. I film, edit and make motion graphics for brands and YouTube channels across Egypt and the Gulf. I like work that looks clean and gets the idea across fast.",
+  "f1k": "Focus",
+  "f1v": "Digital media production",
+  "f3k": "Market",
+  "f3v": "Egypt and the Gulf"
+ }
+}
