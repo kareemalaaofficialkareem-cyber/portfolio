@@ -1,0 +1,156 @@
+{
+ "ar": {
+  "work_title": "أعمالي",
+  "all": "الكل",
+  "edit": "مونتاج",
+  "motion": "موشن",
+  "ai": "AI",
+  "reel": "شاهد الشوريل",
+  "reelph": "مكان الشوريل",
+  "ph": "مكان صورة العمل"
+ },
+ "en": {
+  "work_title": "My work",
+  "all": "All",
+  "edit": "Editing",
+  "motion": "Motion",
+  "ai": "AI",
+  "reel": "Watch the showreel",
+  "reelph": "Showreel here",
+  "ph": "Project image here"
+ },
+ "items": [
+  {
+   "feat": true,
+   "cat": "edit",
+   "image": "assets/works/travel-reel.jpg",
+   "video": "assets/works/travel-reel.mp4",
+   "ar": {
+    "t": "ريل عروض سفر",
+    "d": "ريل عمودي سريع يجمع عروض سفر لوجهات متعددة، بلقطات جوية وبحرية وكروت عربية لكل وجهة."
+   },
+   "en": {
+    "t": "Travel offers reel",
+    "d": "A fast vertical reel of travel offers across several destinations, with aerial and underwater shots and Arabic title cards for each."
+   }
+  },
+  {
+   "feat": true,
+   "cat": "motion",
+   "image": "assets/works/compound.jpg",
+   "video": "assets/works/compound.mp4",
+   "ar": {
+    "t": "مشروع كومباوند تجاري",
+    "d": "عرض ثلاثي الأبعاد لمشروع كومباوند تجاري: واجهات زجاجية وخطوط بيضاء منحنية، ومحلات على الدور الأرضي، وحركة كاميرا هادئة تعرض المبنى من عدة زوايا."
+   },
+   "en": {
+    "t": "Commercial compound project",
+    "d": "3D visualisation of a commercial compound: glass facades, white curved bands, ground-floor retail and calm camera moves showing the building from several angles."
+   }
+  },
+  {
+   "cat": "edit",
+   "image": "assets/works/egypt.jpg",
+   "ar": {
+    "t": "فيلم سياحي",
+    "d": "فيلم ترويجي عن السياحة في مصر"
+   },
+   "en": {
+    "t": "Tourism film",
+    "d": "Promotional film about tourism in Egypt"
+   },
+   "feat": false
+  },
+  {
+   "cat": "ai",
+   "image": "assets/works/baha.jpg",
+   "ar": {
+    "t": "إعلان فرص استثمارية",
+    "d": "فيديو ترويجي لفرص استثمارية في وجهة سياحية"
+   },
+   "en": {
+    "t": "Investment opportunities promo",
+    "d": "Promo video for investment opportunities in a tourism destination"
+   },
+   "feat": false
+  },
+  {
+   "cat": "motion",
+   "image": "assets/works/funnel.jpg",
+   "ar": {
+    "t": "مسار العميل",
+    "d": "سلسلة موشن جرافيك لمراحل الوعي والاهتمام والقرار"
+   },
+   "en": {
+    "t": "Customer journey",
+    "d": "Motion graphics series for the awareness, interest and decision stages"
+   },
+   "feat": false
+  },
+  {
+   "cat": "edit",
+   "image": "assets/works/travel.jpg",
+   "ar": {
+    "t": "ريل إعلاني للسفر",
+    "d": "ريل قصير لبرامج سياحية"
+   },
+   "en": {
+    "t": "Travel promo reel",
+    "d": "Short reel for travel programmes"
+   },
+   "feat": false
+  },
+  {
+   "cat": "ai",
+   "image": "assets/works/padel.jpg",
+   "ar": {
+    "t": "إعلان نادي البادل",
+    "d": "إعلان ترويجي لنادي البادل، تم إنتاجه بالذكاء الاصطناعي."
+   },
+   "en": {
+    "t": "Padel club promo",
+    "d": "Promo for a padel club, made with AI."
+   },
+   "feat": false
+  },
+  {
+   "cat": "motion",
+   "image": "assets/works/vinyl.jpg",
+   "ar": {
+    "t": "مشغّل الأسطوانات",
+    "d": "موشن جرافيك بتصميم مشغّل أسطوانات متحرك"
+   },
+   "en": {
+    "t": "Record player",
+    "d": "Motion graphics with an animated record player"
+   },
+   "feat": false
+  },
+  {
+   "cat": "edit",
+   "image": "assets/works/chess.jpg",
+   "ar": {
+    "t": "حِرفة الشطرنج",
+    "d": "فيلم قصير عن صناعة قطع الشطرنج"
+   },
+   "en": {
+    "t": "The chess craft",
+    "d": "Short film about making chess pieces"
+   },
+   "feat": false
+  },
+  {
+   "cat": "ai",
+   "image": "assets/works/perfume.jpg",
+   "ar": {
+    "t": "إعلان منتج",
+    "d": "إعلان قصير لمنتج أطفال بصيغة عمودية"
+   },
+   "en": {
+    "t": "Product ad",
+    "d": "Short vertical ad for a children's product"
+   },
+   "feat": false
+  }
+ ]
+}
