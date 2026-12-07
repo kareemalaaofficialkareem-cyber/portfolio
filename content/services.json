@@ -1,0 +1,28 @@
+{
+ "ar": {
+  "services_title": "خدماتي",
+  "s1t": "تصوير",
+  "s1d": "أصوّر الإعلانات واللقاءات والمحتوى بجودة احترافية.",
+  "s2t": "إنتاج",
+  "s2d": "أخطّط للمشروع وأنفّذه من الفكرة حتى التسليم.",
+  "s3t": "مونتاج",
+  "s3d": "أُجري مونتاج الفيديو بإيقاع نظيف وهوية بصرية واضحة.",
+  "s4t": "موشن جرافيك",
+  "s4d": "أصمّم نصوصاً ورسوماً متحركة وانتقالات للإعلانات والشروحات.",
+  "s5t": "إنتاج بالذكاء الاصطناعي",
+  "s5d": "أُنتج فيديوهات وإعلانات بالذكاء الاصطناعي، من الفكرة حتى النسخة النهائية."
+ },
+ "en": {
+  "services_title": "My services",
+  "s1t": "Filming",
+  "s1d": "I shoot ads, interviews and content to a professional standard.",
+  "s2t": "Production",
+  "s2d": "I plan and run the project from idea to delivery.",
+  "s3t": "Editing",
+  "s3d": "I edit video with clean pacing and a clear look.",
+  "s4t": "Motion graphics",
+  "s4d": "I make animated text, graphics and transitions for ads and explainers.",
+  "s5t": "AI production",
+  "s5d": "I produce videos and ads with AI, from idea to final cut."
+ }
+}
