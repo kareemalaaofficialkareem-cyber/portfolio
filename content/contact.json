@@ -1,0 +1,50 @@
+{
+ "ar": {
+  "contact_title": "لنعمل معاً",
+  "contact_text": "لديك مشروع؟ أرسل لي فكرتك وسأردّ عليك.",
+  "cta_form": "اكتب لي عن مشروعك",
+  "f_title": "ابدأ مشروعك",
+  "f_name": "الاسم",
+  "f_type": "نوع المشروع",
+  "f_details": "تفاصيل المشروع",
+  "f_send": "إرسال عبر واتساب",
+  "f_note": "سيفتح واتساب برسالة جاهزة لتراجعها وترسلها.",
+  "f_err": "الاسم والتفاصيل مطلوبان.",
+  "types": [
+   "مونتاج فيديو",
+   "موشن جرافيك",
+   "إنتاج بالذكاء الاصطناعي",
+   "تصوير",
+   "إنتاج كامل",
+   "أخرى"
+  ],
+  "wa_hi": "مرحباً كريم، أريد التواصل بخصوص مشروع.",
+  "wa_n": "الاسم",
+  "wa_t": "نوع المشروع",
+  "wa_d": "التفاصيل"
+ },
+ "en": {
+  "contact_title": "Let's work together",
+  "contact_text": "Have a project? Send me the idea and I'll reply.",
+  "cta_form": "Tell me about your project",
+  "f_title": "Start a project",
+  "f_name": "Name",
+  "f_type": "Project type",
+  "f_details": "Project details",
+  "f_send": "Send via WhatsApp",
+  "f_note": "WhatsApp opens with a ready message for you to review and send.",
+  "f_err": "Name and details are required.",
+  "types": [
+   "Video editing",
+   "Motion graphics",
+   "AI production",
+   "Filming",
+   "Full production",
+   "Other"
+  ],
+  "wa_hi": "Hi Kareem, I'd like to talk about a project.",
+  "wa_n": "Name",
+  "wa_t": "Project type",
+  "wa_d": "Details"
+ }
+}
