@@ -107,7 +107,7 @@ button.btn{font:inherit;font-size:15px;cursor:pointer;background:none}button.btn
 .cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
 .cform .btn.primary{justify-self:stretch;text-align:center}
 .cform small{color:var(--mut);font-size:12.5px}.ferr{color:#b3261e;font-size:14px;margin:0}
-@media(max-width:720px){.hero{min-height:calc(100svh - 64px);padding-block:60px 50px}}
+@media(max-width:720px){.hero{min-height:calc(100svh - 64px);padding-block:60px 50px}.hero::after{background:linear-gradient(180deg,rgba(18,7,14,.5),rgba(18,7,14,.66) 55%,rgba(18,7,14,.9))}}
 #cdlg{margin:auto}
 
 /* athar film block */
