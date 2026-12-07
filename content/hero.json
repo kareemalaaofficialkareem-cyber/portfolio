@@ -1,0 +1,24 @@
+{
+ "ar": {
+  "nav_work": "أعمالي",
+  "nav_about": "نبذة عني",
+  "nav_services": "خدماتي",
+  "nav_contact": "تواصل",
+  "role": "أخصائي إنتاج وسائط رقمية",
+  "name": "كريم علاء",
+  "lead": "أصوّر وأُنتج وأصمّم موشن جرافيك. من الفكرة حتى التسليم، أتولّى العمل كاملاً.",
+  "cta_work": "شاهد أعمالي",
+  "cta_contact": "ابدأ مشروعك معي"
+ },
+ "en": {
+  "nav_work": "Work",
+  "nav_about": "About",
+  "nav_services": "Services",
+  "nav_contact": "Contact",
+  "role": "Digital Media Production Specialist",
+  "name": "Kareem Alaa",
+  "lead": "I film, edit and make motion graphics. From idea to delivery, I handle all of it.",
+  "cta_work": "See my work",
+  "cta_contact": "Start a project with me"
+ }
+}
