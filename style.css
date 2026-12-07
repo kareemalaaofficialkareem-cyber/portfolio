@@ -121,3 +121,5 @@ dialog{margin:auto}
 /* athar film: Drive embed in the popup */
 dialog.film{max-width:min(96vw,1000px)}
 dialog .box iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+dialog.vert{max-width:min(92vw,520px)}
+dialog.vert .box iframe{width:auto;height:min(78vh,calc(92vw*16/9));aspect-ratio:9/16;margin-inline:auto}
