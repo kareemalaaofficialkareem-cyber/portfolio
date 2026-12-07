@@ -1,5 +1,3 @@
-# أعد تسمية هذا الملف إلى .pages.yml داخل المستودع (نقطة في الأول).
-# Pages CMS لا يقرأ إلا الاسم بالنقطة. المحتوى نفسه لا يتغير.
 # إعدادات محرر Pages CMS — انسخ الملف كما هو إلى جذر المستودع باسم .pages.yml
 media:
   - name: works
@@ -133,6 +131,9 @@ content:
             type: file
             options:
               media: works
+          - name: link
+            label: رابط خارجي (يوتيوب)
+            type: string
           - name: cat
             label: النوع
             type: select
