@@ -131,8 +131,8 @@ content:
             type: file
             options:
               media: works
-          - name: link
-            label: رابط خارجي (يوتيوب)
+          - name: youtube
+            label: رابط يوتيوب
             type: string
           - name: cat
             label: النوع
