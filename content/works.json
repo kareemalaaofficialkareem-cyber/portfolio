@@ -21,6 +21,19 @@
   },
   "items": [
     {
+      "cat": "edit",
+      "image": "assets/works/promo-reel.jpg",
+      "link": "https://youtube.com/shorts/pMX1syw3sho",
+      "ar": {
+        "t": "ريل إعلاني",
+        "d": "ريل عمودي ترويجي لعلامة تجارية: متحدث أمام الكاميرا مع كابشن عربي على الشاشة."
+      },
+      "en": {
+        "t": "Promo reel",
+        "d": "A vertical promo reel for a brand: a presenter talking to camera with Arabic captions on screen."
+      }
+    },
+    {
       "image": "assets/works/travel-reel.jpg",
       "video": "assets/works/travel-reel.mp4",
       "cat": "edit",
