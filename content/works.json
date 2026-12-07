@@ -159,6 +159,201 @@
    },
    "feat": false,
    "video": "assets/works/product-ad.mp4"
+  },
+  {
+   "cat": "motion",
+   "image": "assets/works/store-app-1.jpg",
+   "video": "assets/works/store-app-1.mp4",
+   "ar": {
+    "t": "موشن متجر إلكتروني ١",
+    "d": "موشن جرافيك لمتجر إلكتروني: خطوات تجهيز المتجر، ثم تقارير شهرية مفصلة للمبيعات."
+   },
+   "en": {
+    "t": "E-commerce motion 1",
+    "d": "Motion graphics for an e-commerce app: setting up the store, then detailed monthly sales reports."
+   }
+  },
+  {
+   "cat": "motion",
+   "image": "assets/works/store-app-2.jpg",
+   "video": "assets/works/store-app-2.mp4",
+   "ar": {
+    "t": "موشن متجر إلكتروني ٢",
+    "d": "نسخة ثانية من الفكرة نفسها: أيقونات المتجر والتقارير الشهرية بحركة أهدأ."
+   },
+   "en": {
+    "t": "E-commerce motion 2",
+    "d": "A second version of the same idea: store icons and monthly reports with calmer motion."
+   }
+  },
+  {
+   "cat": "motion",
+   "image": "assets/works/store-app-3.jpg",
+   "video": "assets/works/store-app-3.mp4",
+   "ar": {
+    "t": "موشن متجر إلكتروني ٣",
+    "d": "نسخة ثالثة على خلفية زرقاء، بأيقونات مبسطة تتحرك بالترتيب."
+   },
+   "en": {
+    "t": "E-commerce motion 3",
+    "d": "Third version on a blue background, with simplified icons moving in sequence."
+   }
+  },
+  {
+   "cat": "motion",
+   "image": "assets/works/black-friday-1.jpg",
+   "video": "assets/works/black-friday-1.mp4",
+   "ar": {
+    "t": "إعلان بلاك فرايدي ١",
+    "d": "إعلان موشن للبلاك فرايدي: مغناطيس يجذب الزوار ويحوّلهم لعملاء دائمين، مع مقارنة بين القاهرة وجدة."
+   },
+   "en": {
+    "t": "Black Friday ad 1",
+    "d": "Motion ad for Black Friday: a magnet pulling visitors in and turning them into repeat customers, with a Cairo and Jeddah comparison."
+   }
+  },
+  {
+   "cat": "motion",
+   "image": "assets/works/black-friday-2.jpg",
+   "video": "assets/works/black-friday-2.mp4",
+   "ar": {
+    "t": "إعلان بلاك فرايدي ٢",
+    "d": "نسخة ثانية من إعلان البلاك فرايدي: هدية وزوار يتحولون لعملاء دائمين في رأس السنة."
+   },
+   "en": {
+    "t": "Black Friday ad 2",
+    "d": "Second version: a gift box and visitors turning into repeat customers at year end."
+   }
+  },
+  {
+   "cat": "motion",
+   "image": "assets/works/music-player-1.jpg",
+   "video": "assets/works/music-player-1.mp4",
+   "ar": {
+    "t": "موشن مشغّل موسيقى ١",
+    "d": "أسطوانة ملوّنة تدور داخل إطار جهاز، مع شريط تقدم وأزرار تحكم."
+   },
+   "en": {
+    "t": "Music player motion 1",
+    "d": "A coloured record spinning inside a device frame, with a progress bar and controls."
+   }
+  },
+  {
+   "cat": "motion",
+   "image": "assets/works/music-player-2.jpg",
+   "video": "assets/works/music-player-2.mp4",
+   "ar": {
+    "t": "موشن مشغّل موسيقى ٢",
+    "d": "نسخة ثانية: الأسطوانة داخل إطار أبيض على خلفية سحابية فاتحة."
+   },
+   "en": {
+    "t": "Music player motion 2",
+    "d": "Second version: the record in a white frame against a pale sky."
+   }
+  },
+  {
+   "cat": "motion",
+   "image": "assets/works/music-player-3.jpg",
+   "video": "assets/works/music-player-3.mp4",
+   "ar": {
+    "t": "موشن مشغّل موسيقى ٣",
+    "d": "نسخة ثالثة: أسطوانة وميكروفون استوديو مع أزرار تحكم."
+   },
+   "en": {
+    "t": "Music player motion 3",
+    "d": "Third version: a record and a studio microphone with playback controls."
+   }
+  },
+  {
+   "cat": "motion",
+   "image": "assets/works/music-player-4.jpg",
+   "video": "assets/works/music-player-4.mp4",
+   "ar": {
+    "t": "موشن مشغّل موسيقى ٤",
+    "d": "نسخة رابعة: أسطوانة سوداء كبيرة على خلفية زرقاء فاتحة مع شريط تحكم."
+   },
+   "en": {
+    "t": "Music player motion 4",
+    "d": "Fourth version: a large black record on a pale blue background with a control bar."
+   }
+  },
+  {
+   "cat": "edit",
+   "image": "assets/works/showreel.jpg",
+   "video": "assets/works/showreel.mp4",
+   "ar": {
+    "t": "ريل استعراضي",
+    "d": "ريل قصير يجمع لقطات من مشاريع مختلفة، من الداخل المعماري إلى تقديم الاستوديو."
+   },
+   "en": {
+    "t": "Showreel",
+    "d": "A short reel mixing shots from different projects, from architectural interiors to studio presenting."
+   }
+  },
+  {
+   "cat": "edit",
+   "image": "assets/works/london-trip.jpg",
+   "video": "assets/works/london-trip.mp4",
+   "ar": {
+    "t": "عرض رحلات لندن",
+    "d": "إعلان سياحي لرحلات لندن: لقطات جوية للمعالم مع بطاقة عرض الرحلة."
+   },
+   "en": {
+    "t": "London trip offer",
+    "d": "Travel ad for London trips: aerial shots of the landmarks with a trip offer card."
+   }
+  },
+  {
+   "cat": "edit",
+   "image": "assets/works/mall-eid.jpg",
+   "video": "assets/works/mall-eid.mp4",
+   "ar": {
+    "t": "أجواء العيد في المول",
+    "d": "إعلان لمول تجاري في العيد: لقطات داخلية ودعوة للاستمتاع بأجواء العيد والتسوق."
+   },
+   "en": {
+    "t": "Eid at the mall",
+    "d": "Ad for a shopping mall at Eid: interior shots and an invitation to enjoy the Eid atmosphere and the shopping."
+   }
+  },
+  {
+   "cat": "edit",
+   "image": "assets/works/octagon.jpg",
+   "video": "assets/works/octagon.mp4",
+   "ar": {
+    "t": "حدائق الأوكتاجون",
+    "d": "فيلم ترويجي لمشروع الأوكتاجون: لقطات جوية للحدائق ومشاهد من الداخل."
+   },
+   "en": {
+    "t": "Octagon gardens",
+    "d": "Promo film for the Octagon development: aerial shots of the gardens and scenes from inside."
+   }
+  },
+  {
+   "cat": "edit",
+   "image": "assets/works/thaat-film.jpg",
+   "video": "assets/works/thaat-film.mp4",
+   "ar": {
+    "t": "حلقة حوارية",
+    "d": "حلقة حوارية مصوّرة داخل مكان مغلق، بكاميرا واحدة وكابشن عربي على الشاشة."
+   },
+   "en": {
+    "t": "Filmed talk",
+    "d": "A filmed talk episode shot indoors on a single camera, with Arabic captions on screen."
+   }
+  },
+  {
+   "cat": "edit",
+   "image": "assets/works/corridor-test.jpg",
+   "video": "assets/works/corridor-test.mp4",
+   "ar": {
+    "t": "لقطات اختبارية",
+    "d": "لقطات كاميرا داخل ممر أحد المشاريع، مونتاج قصير."
+   },
+   "en": {
+    "t": "Test footage",
+    "d": "Camera test shots in a project corridor, short edit."
+   }
   }
  ]
 }
