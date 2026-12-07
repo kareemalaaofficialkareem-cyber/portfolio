@@ -26,7 +26,10 @@ function render(){
     if(play) return `<button class="card${w.feat?" feat":""}" data-i="${i}">${inner}</button>`;
     return w.link ? `<a class="card" href="${w.link}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card">${inner}</div>`;
   };
-  document.getElementById("featured").innerHTML = WORKS.map((w,i)=>({w,i})).filter(o=>o.w.feat).map(({w,i})=>cardHTML(w,i)).join("");
+  const featHTML = WORKS.map((w,i)=>({w,i})).filter(o=>o.w.feat&&(cat==="all"||o.w.cat===cat)).map(({w,i})=>cardHTML(w,i)).join("");
+  const featEl = document.getElementById("featured");
+  featEl.innerHTML = featHTML;
+  featEl.style.display = featHTML ? "" : "none";
   document.getElementById("grid").innerHTML = WORKS.map((w,i)=>({w,i})).filter(o=>!o.w.feat&&(cat==="all"||o.w.cat===cat)).map(({w,i})=>cardHTML(w,i)).join("");
   /*OLDGRID
     const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;
