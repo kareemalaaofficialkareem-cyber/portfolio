@@ -21,19 +21,6 @@
   },
   "items": [
     {
-      "cat": "edit",
-      "image": "assets/works/promo-reel.jpg",
-      "youtube": "https://youtube.com/shorts/pMX1syw3sho",
-      "ar": {
-        "t": "ريل إعلاني",
-        "d": "ريل عمودي ترويجي لعلامة تجارية: متحدث أمام الكاميرا مع كابشن عربي على الشاشة."
-      },
-      "en": {
-        "t": "Promo reel",
-        "d": "A vertical promo reel for a brand: a presenter talking to camera with Arabic captions on screen."
-      }
-    },
-    {
       "image": "assets/works/travel-reel.jpg",
       "video": "assets/works/travel-reel.mp4",
       "cat": "edit",
@@ -381,6 +368,32 @@
       "en": {
         "t": "Test footage",
         "d": "Camera test shots in a project corridor, short edit."
+      }
+    },
+    {
+      "cat": "edit",
+      "image": "assets/works/promo-reel.jpg",
+      "youtube": "https://youtube.com/shorts/pMX1syw3sho",
+      "ar": {
+        "t": "ريل إعلاني",
+        "d": "ريل عمودي ترويجي لعلامة تجارية: متحدث أمام الكاميرا مع كابشن عربي على الشاشة."
+      },
+      "en": {
+        "t": "Promo reel",
+        "d": "A vertical promo reel for a brand: a presenter talking to camera with Arabic captions on screen."
+      }
+    },
+    {
+      "cat": "edit",
+      "image": "assets/works/promo-reel-2.jpg",
+      "youtube": "https://www.youtube.com/shorts/UPess45Q40M",
+      "ar": {
+        "t": "ريل إعلاني - فتح فرع جديد",
+        "d": "ريل عمودي لعلامة تجارية عن فتح فرع جديد وتطبيق يبيع على مدار الساعة."
+      },
+      "en": {
+        "t": "Promo reel - new branch",
+        "d": "A vertical brand reel about opening a new branch and an app that sells around the clock."
       }
     }
   ]
