@@ -21,7 +21,7 @@ function render(){
     .map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${t[c]}</button>`).join("");
   const cardHTML=(w,i)=>{
     const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<video class="pv" muted loop playsinline preload="none" aria-hidden="true"></video><b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;
-    const inner = `<div class="thumb">${media}</div><div class="meta"><em>${t[w.cat]}</em><h3>${w[lang].t}</h3><p>${w[lang].d}</p></div>`;
+    const inner = `<div class="thumb${w.video?' vid':''}">${media}</div><div class="meta"><em>${t[w.cat]}</em><h3>${w[lang].t}</h3><p>${w[lang].d}</p></div>`;
     if(w.video) return `<button class="card${w.feat?" feat":""}" data-i="${i}">${inner}</button>`;
     return w.link ? `<a class="card" href="${w.link}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card">${inner}</div>`;
   };
@@ -52,8 +52,9 @@ document.getElementById("filmbtn").onclick=()=>openEmbed(REEL.embed||FILM_EMBED,
 function openVideo(w){
   const d=document.getElementById("dlg");
   d.classList.remove("film");
-  d.querySelector(".box").innerHTML=`<video src="${asset(w.video,"assets/works/")}" controls autoplay playsinline></video><p>${w[lang].t}</p>`;
+  d.querySelector(".box").innerHTML=`<video src="${asset(w.video,"assets/works/")}" controls autoplay playsinline webkit-playsinline preload="metadata"></video><p>${w[lang].t}</p>`;
   d.showModal();
+  const v=d.querySelector(".box video"); if(v){const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>{});}
 }
 const dlg=document.getElementById("dlg");
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.classList.contains("x"))dlg.close()});
