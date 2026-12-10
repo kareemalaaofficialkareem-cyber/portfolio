@@ -63,6 +63,20 @@
    }
   },
   {
+   "image": "assets/works/sports-facilities.jpg",
+   "video": "assets/works/sports-facilities.mp4",
+   "cat": "edit",
+   "feat": true,
+   "ar": {
+    "t": "إعلان تجهيز ملاعب وحدائق",
+    "d": "إعلان لشركة متخصصة في أرضيات الملاعب وتجهيزها والحدائق. مونتاج سريع على الموسيقى من لقطات الموقع نفسه، بين التنفيذ والنتيجة، من غير تعليق صوتي."
+   },
+   "en": {
+    "t": "Sports facilities promo",
+    "d": "A promo for a company that lays sports pitch flooring, fits out facilities and landscapes the grounds. Fast cuts on the music from the company's own site footage, moving between the build and the result, with no voiceover."
+   }
+  },
+  {
    "image": "assets/works/egypt.jpg",
    "video": "assets/works/egypt-tourism.mp4",
    "cat": "edit",
