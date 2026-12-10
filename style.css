@@ -98,6 +98,7 @@ button.card:hover{transform:none}
 .hero .btn{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.08);backdrop-filter:blur(4px);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .hero .btn:hover{border-color:#fff}
 .hero .btn.primary{background:var(--ac);border-color:var(--ac);color:#fff}
+.hero-cta{display:inline-block;max-width:100%}
 .hero .cta-down{justify-content:center;margin-top:30px}
 .hero .cta-down .btn{font-size:14.5px;padding:10px 22px;background:rgba(255,255,255,.06)}
 button.btn{font:inherit;font-size:15px;cursor:pointer;background:none}button.btn.primary{background:var(--ac);color:var(--on)}
