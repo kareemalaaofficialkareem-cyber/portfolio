@@ -8,7 +8,8 @@
   "name": "كريم علاء",
   "lead": "أصوّر وأُنتج وأصمّم موشن جرافيك. من الفكرة حتى التسليم، أتولّى العمل كاملاً.",
   "cta_work": "شاهد أعمالي",
-  "cta_contact": "ابدأ مشروعك معي"
+  "cta_contact": "ابدأ مشروعك معي",
+  "cta_about": "نبذة عني"
  },
  "en": {
   "nav_work": "Work",
@@ -19,6 +20,7 @@
   "name": "Kareem Alaa",
   "lead": "I cover the full range of digital media production, from the first idea to the final delivery.",
   "cta_work": "See my work",
-  "cta_contact": "Start a project with me"
+  "cta_contact": "Start a project with me",
+  "cta_about": "About me"
  }
 }

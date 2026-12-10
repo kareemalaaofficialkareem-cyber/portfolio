@@ -37,6 +37,7 @@ content:
           - {name: name, label: "الاسم", type: string}
           - {name: lead, label: "الجملة التعريفية", type: text}
           - {name: cta_work, label: "زر مشاهدة الأعمال", type: string}
+          - {name: cta_about, label: "زر نبذة عني (الواجهة)", type: string}
           - {name: cta_contact, label: "زر ابدأ مشروعك", type: string}
       - name: en
         label: English
@@ -50,6 +51,7 @@ content:
           - {name: name, label: "الاسم", type: string}
           - {name: lead, label: "الجملة التعريفية", type: text}
           - {name: cta_work, label: "زر مشاهدة الأعمال", type: string}
+          - {name: cta_about, label: "زر نبذة عني (الواجهة)", type: string}
           - {name: cta_contact, label: "زر ابدأ مشروعك", type: string}
   - name: film
     label: "فيلم أثر والواجهة"
