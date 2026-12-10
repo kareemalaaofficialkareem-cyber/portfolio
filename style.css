@@ -99,8 +99,10 @@ button.card:hover{transform:none}
 .hero .btn:hover{border-color:#fff}
 .hero .btn.primary{background:var(--ac);border-color:var(--ac);color:#fff}
 .hero-cta{display:inline-block;max-width:100%}
-.hero .cta-down{justify-content:center;margin-top:30px}
-.hero .cta-down .btn{font-size:14.5px;padding:10px 22px;background:rgba(255,255,255,.06)}
+.hero .hero-cta .cta{flex-wrap:nowrap;align-items:center;gap:10px}
+.hero .hero-cta .cta .btn{padding:12px 22px;white-space:nowrap}
+@media(max-width:720px){.hero .hero-cta{display:block}.hero .hero-cta .cta{gap:8px}.hero .hero-cta .cta .btn{padding:9px 11px;font-size:12.5px}}
+@media(max-width:400px){.hero .hero-cta .cta{gap:6px}.hero .hero-cta .cta .btn{padding:8px 9px;font-size:12px}}
 button.btn{font:inherit;font-size:15px;cursor:pointer;background:none}button.btn.primary{background:var(--ac);color:var(--on)}
 /* form dialog */
 #cdlg{max-width:min(92vw,460px);background:var(--panel);color:var(--tx);padding:28px}
