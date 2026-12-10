@@ -10,6 +10,7 @@ function render(){
   document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
   document.getElementById("lang").textContent = lang==="ar" ? "EN" : "عربي";
+  const mb=document.getElementById("menu");if(mb)mb.setAttribute("aria-label",lang==="ar"?"القائمة":"Menu");
   const abImg=document.querySelector("[data-alt]");if(abImg)abImg.alt=t.alt_about;
   const pImg=document.querySelector(".about-grid .portrait img");if(pImg&&ABOUT.photo)pImg.src=asset(ABOUT.photo,"assets/");
   const fImg=document.querySelector("#filmbtn .thumb img");if(fImg&&FILM.film_poster)fImg.src=asset(FILM.film_poster,"assets/reel/");
@@ -79,6 +80,15 @@ const dlg=document.getElementById("dlg");
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.classList.contains("x"))dlg.close()});
 dlg.addEventListener("close",()=>{dlg.querySelector(".box").innerHTML="";dlg.classList.remove("film");dlg.classList.remove("vert")});
 document.getElementById("lang").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("lang",lang);render()};
+
+/* mobile menu */
+const navEl=document.getElementById("nav"), menuBtn=document.getElementById("menu"), headerEl=document.querySelector(".nav");
+function setMenu(open){headerEl.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",open?"true":"false")}
+menuBtn.onclick=e=>{e.stopPropagation();setMenu(!headerEl.classList.contains("open"))};
+navEl.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+document.addEventListener("click",e=>{if(!e.target.closest(".nav"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+matchMedia("(min-width:721px)").addEventListener("change",e=>{if(e.matches)setMenu(false)});
 
 async function boot(){
   const S=["hero","about","services","contact","works","film"];
