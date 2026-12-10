@@ -31,7 +31,7 @@ h2{font-size:34px;margin-bottom:28px}
 .about-grid{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:40px;align-items:center}
 .portrait{margin:0;border-radius:22px;overflow:hidden;border:0;background:transparent;line-height:0}
 .portrait img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 50%;display:block;border-radius:22px}
-.about-text p{color:var(--mut);font-size:17px}
+.about-text p{color:var(--mut);font-size:17px}.about-text .cert-line{margin-top:14px}.cert-line a{color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line)}.cert-line a:hover{color:var(--ac);border-color:var(--ac)}.cert-line .cert-verify{font-size:13px;white-space:nowrap}
 .facts{list-style:none;padding:0;display:grid;gap:12px;margin-top:24px}
 .facts li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px}
 .facts b{color:var(--ac)}

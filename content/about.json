@@ -7,7 +7,9 @@
   "f1k": "التخصص",
   "f1v": "إنتاج وسائط رقمية",
   "f3k": "السوق",
-  "f3v": "مصر والخليج"
+  "f3v": "مصر والخليج",
+  "cert_line": "حاصل على شهادة Adobe Certified Professional في مونتاج الفيديو باستخدام Adobe Premiere.",
+  "cert_verify": "تحقق من الشهادة"
  },
  "en": {
   "about_title": "About me",
@@ -16,6 +18,8 @@
   "f1k": "Focus",
   "f1v": "Digital media production",
   "f3k": "Market",
-  "f3v": "Egypt and the Gulf"
+  "f3v": "Egypt and the Gulf",
+  "cert_line": "Adobe Certified Professional in Digital Video using Adobe Premiere.",
+  "cert_verify": "Verify certificate"
  }
 }
