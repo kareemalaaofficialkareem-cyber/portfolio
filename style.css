@@ -154,5 +154,5 @@ dialog.vert .box iframe{width:auto;height:min(78vh,calc(92vw*16/9));aspect-ratio
 @media(max-width:720px){.wm{font-size:11px}.thumb .wm{inset:auto auto 9px 11px}.hero .wm{inset:auto auto 18px 20px}.filmsec .card.film .thumb .wm{font-size:10px;inset:auto auto 16px 14px}}
 /* ---- watermark inside the popup player, above the player's own controls ---- */
 dialog .pwrap{position:relative;line-height:0}
-dialog .pwrap .wm{position:absolute;inset:auto auto 56px 18px;font-size:12px}
-@media(max-width:720px){dialog .pwrap .wm{inset:auto auto 48px 14px;font-size:11px}}
+dialog .pwrap .wm{position:absolute;inset:auto auto 64px 18px;font-size:12px}
+@media(max-width:720px){dialog .pwrap .wm{inset:auto auto 56px 14px;font-size:11px}}
