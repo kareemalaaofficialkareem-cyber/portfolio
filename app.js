@@ -62,7 +62,7 @@ const FILM_EMBED="https://drive.google.com/file/d/1-pJxzWBAQ9TExLXJ7xM0W4c8gVDMx
 function openEmbed(url,title){
   const d=document.getElementById("dlg");
   d.classList.add("film");
-  d.querySelector(".box").innerHTML=`<iframe src="${url}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${title}"></iframe><p>${title}</p>`;
+  d.querySelector(".box").innerHTML=`<div class="pwrap"><iframe src="${url}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${title}"></iframe><span class="wm" aria-hidden="true">K.A</span></div><p>${title}</p>`;
   d.showModal();
 }
 document.getElementById("filmbtn").onclick=()=>openEmbed(REEL.embed||FILM_EMBED,T[lang].film_t);
@@ -73,7 +73,7 @@ function openVideo(w){
   const box=d.querySelector(".box");
   if(w.video){
     d.classList.remove("vert");
-    box.innerHTML=`<video src="${asset(w.video,"assets/works/")}" controls controlsList="nodownload noplaybackrate" disablepictureinpicture autoplay playsinline webkit-playsinline preload="metadata"></video><p>${w[lang].t}</p>`;
+    box.innerHTML=`<div class="pwrap"><video src="${asset(w.video,"assets/works/")}" controls controlsList="nodownload noplaybackrate" disablepictureinpicture autoplay playsinline webkit-playsinline preload="metadata"></video><span class="wm" aria-hidden="true">K.A</span></div><p>${w[lang].t}</p>`;
     d.showModal();
     const v=box.querySelector("video"); if(v){const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>{});}
     return;
@@ -82,7 +82,7 @@ function openVideo(w){
     const id=ytId(w.youtube);
     if(!id) return;
     d.classList.add("vert");
-    box.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="${w[lang].t}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><p>${w[lang].t}</p>`;
+    box.innerHTML=`<div class="pwrap"><iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="${w[lang].t}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="wm" aria-hidden="true">K.A</span></div><p>${w[lang].t}</p>`;
     d.showModal();
   }
 }
