@@ -46,7 +46,7 @@ function render(){
     b.addEventListener("mouseenter",()=>{ if(!v.src) v.src=asset(WORKS[b.dataset.i].video,"assets/works/"); v.classList.add("on"); v.play().catch(()=>{}); });
     b.addEventListener("mouseleave",()=>{ v.pause(); v.classList.remove("on"); v.currentTime=0; });
   });
-  document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;render()});
+  document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;render();setWorkHash()});
 }
 const FILM_EMBED="https://drive.google.com/file/d/1-pJxzWBAQ9TExLXJ7xM0W4c8gVDMx2rT/preview";
 function openEmbed(url,title){
@@ -90,6 +90,64 @@ document.addEventListener("click",e=>{if(!e.target.closest(".nav"))setMenu(false
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 matchMedia("(min-width:721px)").addEventListener("change",e=>{if(e.matches)setMenu(false)});
 
+/* section links: each section (and each work filter) has its own URL hash */
+const SECTIONS=["work","about","services","contact"];
+function headerH(){const h=document.querySelector(".nav");return h?Math.round(h.getBoundingClientRect().height):0}
+function hashTarget(h){
+  const s=String(h||"").replace(/^#/,"");
+  if(SECTIONS.indexOf(s)>-1) return {id:s,cat:s==="work"?"all":null};
+  const m=s.match(/^work-(all|edit|motion|ai)$/);
+  if(m) return {id:"work",cat:m[1]};
+  return null;
+}
+function sectionTop(id){
+  const el=document.getElementById(id); if(!el) return null;
+  return Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY-headerH()-10));
+}
+function scrollToSection(id,behavior){
+  const y=sectionTop(id); if(y===null) return;
+  window.scrollTo({top:y,behavior:behavior||"smooth"});
+}
+let userScrolled=false;
+["wheel","touchmove","keydown","mousedown"].forEach(ev=>window.addEventListener(ev,()=>{userScrolled=true},{passive:true}));
+function alignToHash(behavior,settleMs){
+  const t=hashTarget(location.hash); if(!t) return;
+  if(t.cat&&t.cat!==cat){cat=t.cat;render();}
+  scrollToSection(t.id,behavior);
+  if(!settleMs) return;
+  const until=Date.now()+settleMs;
+  userScrolled=false;
+  const tick=()=>{
+    if(userScrolled||Date.now()>until) return;
+    if(hashTarget(location.hash)){
+      const y=sectionTop(t.id);
+      if(y!==null&&Math.abs(y-window.scrollY)>2) window.scrollTo({top:y,behavior:"instant"});
+    }
+    setTimeout(tick,150);
+  };
+  setTimeout(tick,150);
+}
+function setWorkHash(){
+  const want = cat&&cat!=="all" ? "#work-"+cat : "#work";
+  if(location.hash!==want) history.replaceState(null,"",want);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  const t=hashTarget(a.getAttribute("href")); if(!t) return;
+  a.addEventListener("click",e=>{
+    e.preventDefault();
+    if(t.cat&&t.cat!==cat){cat=t.cat;render();}
+    const want = t.cat&&t.cat!=="all" ? "#work-"+t.cat : "#"+t.id;
+    if(location.hash!==want) history.pushState(null,"",want);
+    setMenu(false);
+    scrollToSection(t.id,"smooth");
+  });
+});
+let hashTimer=null;
+const onHashNav=()=>{clearTimeout(hashTimer);hashTimer=setTimeout(()=>alignToHash("smooth"),0)};
+window.addEventListener("hashchange",onHashNav);
+window.addEventListener("popstate",onHashNav);
+window.addEventListener("load",()=>{if(!userScrolled)alignToHash("instant",2000)});
+
 async function boot(){
   const S=["hero","about","services","contact","works","film"];
   try{
@@ -99,6 +157,7 @@ async function boot(){
     WORKS=works.items||[];FILM=film;ABOUT=about;
     REEL={embed:driveEmbed(film.embed),video:film.hero_video||"",poster:film.hero_poster||""};
     render();
+    alignToHash("instant",2500);
   }catch(e){
     console.error(e);
     document.getElementById("top").insertAdjacentHTML("afterbegin",'<p style="padding:28px;text-align:center;font:inherit">تعذر تحميل محتوى الموقع.</p>');
