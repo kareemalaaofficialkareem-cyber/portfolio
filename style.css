@@ -158,4 +158,4 @@ dialog .pwrap .wm{position:absolute;inset:auto auto 64px 18px;font-size:12px}
 /* the Drive film player carries a taller control cluster, so its mark sits higher */
 dialog.film .pwrap .wm{inset:auto auto 122px 18px}
 @media(max-width:720px){dialog .pwrap .wm{inset:auto auto 56px 14px;font-size:11px}}
-@media(max-width:720px){dialog.film .pwrap .wm{inset:auto auto 82px 14px}}
+@media(max-width:720px){dialog.film .pwrap .wm{inset:auto auto 48px 14px}}
