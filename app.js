@@ -32,7 +32,7 @@ function render(){
     .map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${t[c]}</button>`).join("");
   const cardHTML=(w,i)=>{
     const play = !!(w.video||w.youtube);
-    const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<video class="pv" muted loop playsinline preload="none" aria-hidden="true"></video>':''}${play?'<b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;
+    const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<video class="pv" muted loop playsinline preload="none" aria-hidden="true"></video>':''}<span class="wm" aria-hidden="true">K.A</span>${play?'<b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;
     const inner = `<div class="thumb${play?' vid':''}">${media}</div><div class="meta"><em>${t[w.cat]}</em><h3>${w[lang].t}</h3><p>${w[lang].d}</p></div>`;
     if(play) return `<button class="card${w.feat?" feat":""}" data-i="${i}">${inner}</button>`;
     return w.link ? `<a class="card" href="${w.link}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card">${inner}</div>`;

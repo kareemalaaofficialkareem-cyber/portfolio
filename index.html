@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://kareemalaaofficialkareem-cyber.github.io/portfolio/assets/og.jpg">
 
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <header class="nav">
@@ -115,6 +115,14 @@
   </form>
 </dialog>
 <footer>© 2026 Kareem Alaa · <a href="mailto:kareemalaaofficialkareem@gmail.com">Email</a> · <a href="https://wa.me/201207537436" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.linkedin.com/in/kareemalaaofficial" target="_blank" rel="noopener">LinkedIn</a></footer>
-<script src="app.js?v=9"></script>
-</body>
+<script src="app.js?v=10"></script>
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>{
+  const img=document.querySelector('.thumb img');
+  if(!img){document.body.setAttribute('data-test','noimg');return}
+  const r1=img.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}));
+  const r2=img.dispatchEvent(new Event('dragstart',{bubbles:true,cancelable:true}));
+  document.body.setAttribute('data-test','ctx_defaultPrevented='+(!r1)+' drag_defaultPrevented='+(!r2)+' cards='+document.querySelectorAll('.card').length);
+},2000)});
+</script></body>
 </html>

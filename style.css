@@ -145,3 +145,7 @@ dialog.vert .box iframe{width:auto;height:min(78vh,calc(92vw*16/9));aspect-ratio
 /* ---- media: no drag, no selection, no long-press callout ---- */
 .thumb img,.portrait img,.film .thumb img,video{-webkit-user-drag:none;user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .thumb,.meta,.portrait,.reel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* ---- watermark: K.A mark, bottom-left of every work cover ---- */
+.thumb .wm{position:absolute;inset:auto auto 12px 14px;font-size:13px;line-height:1;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.70),0 0 6px rgba(0,0,0,.55);pointer-events:none;-webkit-user-select:none;user-select:none;z-index:3;white-space:nowrap}
+@media(max-width:720px){.thumb .wm{font-size:11px;inset:auto auto 9px 11px}}
