@@ -150,4 +150,5 @@ dialog.vert .box iframe{width:auto;height:min(78vh,calc(92vw*16/9));aspect-ratio
 .wm{font-size:13px;line-height:1;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.70),0 0 6px rgba(0,0,0,.55);pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;white-space:nowrap;z-index:3}
 .thumb .wm{position:absolute;inset:auto auto 12px 14px}
 .hero .wm{position:absolute;inset:auto auto 22px 26px}
-@media(max-width:720px){.wm{font-size:11px}.thumb .wm{inset:auto auto 9px 11px}.hero .wm{inset:auto auto 18px 20px}}
+.filmsec .card.film .thumb .wm{font-size:11px;inset:auto auto 20px 18px}
+@media(max-width:720px){.wm{font-size:11px}.thumb .wm{inset:auto auto 9px 11px}.hero .wm{inset:auto auto 18px 20px}.filmsec .card.film .thumb .wm{font-size:10px;inset:auto auto 16px 14px}}
