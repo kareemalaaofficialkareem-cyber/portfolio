@@ -108,24 +108,24 @@ function scrollToSection(id,behavior){
   const y=sectionTop(id); if(y===null) return;
   window.scrollTo({top:y,behavior:behavior||"smooth"});
 }
-let userScrolled=false;
+let userScrolled=false, READY=false;
 ["wheel","touchmove","keydown","mousedown"].forEach(ev=>window.addEventListener(ev,()=>{userScrolled=true},{passive:true}));
 function alignToHash(behavior,settleMs){
   const t=hashTarget(location.hash); if(!t) return;
-  if(t.cat&&t.cat!==cat){cat=t.cat;render();}
+  if(t.cat&&t.cat!==cat&&READY){cat=t.cat;render();}
   scrollToSection(t.id,behavior);
   if(!settleMs) return;
   const until=Date.now()+settleMs;
   userScrolled=false;
-  const tick=()=>{
-    if(userScrolled||Date.now()>until) return;
-    if(hashTarget(location.hash)){
-      const y=sectionTop(t.id);
-      if(y!==null&&Math.abs(y-window.scrollY)>2) window.scrollTo({top:y,behavior:"instant"});
-    }
-    setTimeout(tick,150);
+  const fix=()=>{
+    if(userScrolled||Date.now()>until||!hashTarget(location.hash)) return;
+    const y=sectionTop(t.id);
+    if(y!==null&&Math.abs(y-window.scrollY)>2) window.scrollTo({top:y,behavior:"instant"});
   };
-  setTimeout(tick,150);
+  let ro=null;
+  if(window.ResizeObserver){ro=new ResizeObserver(fix);ro.observe(document.body)}
+  const timer=setInterval(()=>{if(userScrolled||Date.now()>until){clearInterval(timer);if(ro)ro.disconnect();return}fix()},200);
+  setTimeout(fix,80);
 }
 function setWorkHash(){
   const want = cat&&cat!=="all" ? "#work-"+cat : "#work";
@@ -146,7 +146,7 @@ let hashTimer=null;
 const onHashNav=()=>{clearTimeout(hashTimer);hashTimer=setTimeout(()=>alignToHash("smooth"),0)};
 window.addEventListener("hashchange",onHashNav);
 window.addEventListener("popstate",onHashNav);
-window.addEventListener("load",()=>{if(!userScrolled)alignToHash("instant",2000)});
+window.addEventListener("load",()=>{if(!userScrolled&&READY)alignToHash("instant",3000)});
 
 async function boot(){
   const S=["hero","about","services","contact","works","film"];
@@ -156,8 +156,10 @@ async function boot(){
     ["ar","en"].forEach(l=>{T[l]=Object.assign({},hero[l],about[l],services[l],contact[l],works[l],film[l])});
     WORKS=works.items||[];FILM=film;ABOUT=about;
     REEL={embed:driveEmbed(film.embed),video:film.hero_video||"",poster:film.hero_poster||""};
+    const ht=hashTarget(location.hash); if(ht&&ht.cat) cat=ht.cat;
     render();
-    alignToHash("instant",2500);
+    READY=true;
+    alignToHash("instant",6000);
   }catch(e){
     console.error(e);
     document.getElementById("top").insertAdjacentHTML("afterbegin",'<p style="padding:28px;text-align:center;font:inherit">تعذر تحميل محتوى الموقع.</p>');
