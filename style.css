@@ -141,3 +141,7 @@ dialog.vert .box iframe{width:auto;height:min(78vh,calc(92vw*16/9));aspect-ratio
  .nav nav a{padding:14px 0;font-size:16px;border-top:1px solid var(--line)}
  .nav nav a:first-child{border-top:0}
 }
+
+/* ---- media: no drag, no selection, no long-press callout ---- */
+.thumb img,.portrait img,.film .thumb img,video{-webkit-user-drag:none;user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.thumb,.meta,.portrait,.reel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

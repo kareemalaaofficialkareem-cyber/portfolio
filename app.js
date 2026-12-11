@@ -1,3 +1,13 @@
+/* ---- media guard: no right-click, no drag-to-save, no selection on the work ----
+   Casual friction only. Screenshots cannot be blocked, the watermark is the real cover. */
+(function(){
+  const isMedia=t=>!!t&&(t.tagName==="IMG"||t.tagName==="VIDEO"||t.tagName==="CANVAS");
+  const near=t=>!!t&&t.closest&&!!t.closest(".thumb,.portrait,.reel,video");
+  document.addEventListener("contextmenu",e=>{if(isMedia(e.target)||near(e.target))e.preventDefault()},true);
+  document.addEventListener("dragstart",e=>{if(isMedia(e.target)||near(e.target))e.preventDefault()},true);
+  document.addEventListener("selectstart",e=>{if(near(e.target))e.preventDefault()},true);
+})();
+
 let T={ar:{},en:{}}, REEL={}, WORKS=[], FILM={}, ABOUT={};
 const driveEmbed=u=>{u=String(u||"").trim();const m=u.match(/drive\.google\.com\/file\/d\/([-\w]{10,})/)||u.match(/[?&]id=([-\w]{10,})/);return (m&&/drive\.google/.test(u))?"https://drive.google.com/file/d/"+m[1]+"/preview":u};
 const asset=(p,dir)=>{p=String(p||"").trim();if(!p)return "";if(/^(https?:)?\/\//.test(p))return p;if(p.charAt(0)==="/")p=p.slice(1);return p.indexOf("assets/")===0?p:dir+p};
@@ -63,7 +73,7 @@ function openVideo(w){
   const box=d.querySelector(".box");
   if(w.video){
     d.classList.remove("vert");
-    box.innerHTML=`<video src="${asset(w.video,"assets/works/")}" controls autoplay playsinline webkit-playsinline preload="metadata"></video><p>${w[lang].t}</p>`;
+    box.innerHTML=`<video src="${asset(w.video,"assets/works/")}" controls controlsList="nodownload noplaybackrate" disablepictureinpicture autoplay playsinline webkit-playsinline preload="metadata"></video><p>${w[lang].t}</p>`;
     d.showModal();
     const v=box.querySelector("video"); if(v){const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>{});}
     return;
