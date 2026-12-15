@@ -423,6 +423,62 @@
     "t": "Promo reel - new branch",
     "d": "A second vertical reel for the same brand, about a new branch and an app that sells around the clock: a presenter to camera in a black thobe, large Arabic captions, and the same vertical frame treatment. Cut to the beat, carrying one message. Aimed at a social audience."
    }
+  },
+  {
+   "image": "assets/works/korea-travel.jpg",
+   "video": "assets/works/korea-travel.mp4",
+   "cat": "edit",
+   "feat": false,
+   "ar": {
+    "t": "ريل كوريا — سيول وبوسان",
+    "d": "ريل عمودي لدعوة سفر إلى كوريا. الافتتاحية ببرج المدينة وقت الغروب، بعدها لقطات جوية لسيول من فوق، ومشهد من داخل قطار سريع، وشارع تقليدي بمباني ملوّنة. الكلام مكتوب على الشاشة بدل التعليق الصوتي: اكتشف كوريا، سيول وبوسان، إقامة في فندق سبع ليالٍ، تذاكر القطار، والاستقبال والتوديع من المطار. المونتاج سريع على الإيقاع، والختام بعرض السعر. موجّه لجمهور السفر المهتم بعروض الوجهات."
+   },
+   "en": {
+    "t": "Korea reel — Seoul and Busan",
+    "d": "A vertical travel-offer reel for Korea. It opens on the city tower at dusk, then aerial views over Seoul, a shot inside a high-speed train, and a traditional street of colourful low buildings. The message is carried on screen instead of voiceover: discover Korea, Seoul and Busan, seven nights in a hotel, train tickets, and airport pickup and drop-off. The edit moves fast on the beat and closes on the price. Aimed at a travel audience looking at destination offers."
+   }
+  },
+  {
+   "image": "assets/works/maldives-travel.jpg",
+   "video": "assets/works/maldives-travel.mp4",
+   "cat": "edit",
+   "feat": false,
+   "ar": {
+    "t": "ريل المالديف — فيلات على الماء",
+    "d": "ريل عمودي لعرض جزر المالديف. لقطة جوية للفيلات الممتدة على الماء، ثم فطار على حافة حمّام السباحة المطل على البحر، وطائرة بحرية على الماء عند الوصول، وأرجوحة فوق الماء وقت الغروب. النص على الشاشة: موعدك مع المالديف، فيلا شاطئية، استقبال وتوديع، رحلة غروب الشمس ٣٠ دقيقة، والختام بالسعر لشخصين. إيقاع هادي ولقطات واسعة تبيع المكان قبل أي كلام."
+   },
+   "en": {
+    "t": "Maldives reel — overwater villas",
+    "d": "A vertical offer reel for the Maldives. An aerial over the villas stretching out across the water, then breakfast at the edge of an infinity pool, a seaplane on the water on arrival, and a hammock over the sea at sunset. On-screen text runs: your appointment with the Maldives, beach villa, pickup and drop-off, a 30-minute sunset trip, closing on the price for two. A calm pace and wide shots that sell the place before any words."
+   }
+  },
+  {
+   "image": "assets/works/china-travel.jpg",
+   "video": "assets/works/china-travel.mp4",
+   "cat": "edit",
+   "feat": false,
+   "ar": {
+    "t": "ريل الصين — أضواء المدينة",
+    "d": "ريل عمودي لدعوة سفر إلى الصين. برج مضاء بين ناطحات السحاب في الليل، ولقطات علوية للأبراج، وشارع قديم بحجرات حجرية، وجسر مضاء على النهر، ولقطة جوية للمدينة وقت الغروب. النص على الشاشة: إقامة في فندق مميزة سبعة أيام، تذاكر الطيران الداخلي، والاستقبال والتوديع من المطار، والختام بالسعر. الغالب على الريل هو أضواء المدينة في الليل."
+   },
+   "en": {
+    "t": "China reel — city lights",
+    "d": "A vertical travel-offer reel for China. A lit tower among skyscrapers at night, overhead shots of the towers, an old street of stone buildings, a lit bridge over the river, and an aerial of the city at sunset. On-screen text runs: seven days in a hotel, domestic flight tickets, airport pickup and drop-off, closing on the price. City lights at night carry most of the reel."
+   }
+  },
+  {
+   "image": "assets/works/vietnam-travel.jpg",
+   "video": "assets/works/vietnam-travel.mp4",
+   "cat": "edit",
+   "feat": false,
+   "ar": {
+    "t": "ريل فيتنام — أربع وجهات",
+    "d": "ريل عمودي لعرض فيتنام بأربع وجهات. لقطة جوية لطريق جبلي متعرّج بين المزارع، ثم دراجة على طريق ترابي، وسوق شعبي بقبعات القش، وزوارق في النهر، ولقطات جوية للمدينة وقت الغروب. النص على الشاشة: أربع وجهات مميزة، فنادق مميزة، تذاكر طيران داخلية، جولات سياحية، المعالم السياحية، والختام بالسعر. المونتاج مبني على الانتقال بين الوجهات الأربع بإيقاع واحد."
+   },
+   "en": {
+    "t": "Vietnam reel — four destinations",
+    "d": "A vertical offer reel for Vietnam built on four destinations. An aerial of a winding mountain road between farms, a motorbike on a dirt road, a market crowd in conical hats, boats on the river, and aerials of the city at sunset. On-screen text runs: four standout destinations, hotels, domestic flight tickets, guided tours, landmarks, closing on the price. The edit moves from one destination to the next on a single rhythm."
+   }
   }
  ]
 }
