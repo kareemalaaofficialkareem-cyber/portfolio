@@ -16,7 +16,7 @@ const WA = "201207537436";     // business WhatsApp
 /* ---- UI strings that are not in the CMS files ---- */
 const EXTRA={
   ar:{
-    avail:"متاح لمشاريع جديدة", stat_years:"سنين خبرة", stat_works:"عمل منشور", stat_fields:"تخصصات: مونتاج · موشن · AI",
+    avail:"متاح لمشاريع جديدة", stat_years:"سنين خبرة", stat_works:"عمل منشور", stat_fields:"تخصصات: مونتاج · موشن · AI · تصوير · كتابة محتوى",
     float_works:"عمل منشور", float_years:"سنين خبرة",
     film_watch:"شاهد الفيلم بالصوت", film_full:"الفيلم كامل، بالصوت",
     kicker_featured:"أعمال مختارة", featured_title:"شغل أفتخر بيه",
@@ -25,7 +25,7 @@ const EXTRA={
     cert_open:"افتح الشهادة", menu:"القائمة", close:"إغلاق"
   },
   en:{
-    avail:"Available for new projects", stat_years:"years of experience", stat_works:"published works", stat_fields:"specialisms: edit · motion · AI",
+    avail:"Available for new projects", stat_years:"years of experience", stat_works:"published works", stat_fields:"specialisms: edit · motion · AI · filming · copywriting",
     float_works:"published works", float_years:"years of experience",
     film_watch:"watch the film with sound", film_full:"the full film, with sound",
     kicker_featured:"Selected work", featured_title:"Work I'm proud of",
