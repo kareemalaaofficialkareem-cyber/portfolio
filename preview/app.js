@@ -242,6 +242,11 @@ async function boot(){
     const [hero,about,services,contact,works,film]=data;
     ["ar","en"].forEach(l=>{T[l]=Object.assign({},hero[l],about[l],services[l],contact[l],works[l],film[l]);});
     WORKS=works.items||[]; ABOUT=about; FILM=film;
+    /* preview only: «فيلم سياحي» / "Tourism film" sits at the end of the grid.
+       Go-live: move that entry to the bottom of content/works.json (or keep this block). */
+    const isTour=w=>!!w&&!!w.ar&&!!w.en&&(w.ar.t==="فيلم سياحي"||w.en.t==="Tourism film");
+    const tour=WORKS.filter(isTour);
+    if(tour.length) WORKS=WORKS.filter(w=>!isTour(w)).concat(tour);
     REEL={embed:driveEmbed(film.embed),video:film.hero_video||"",poster:film.hero_poster||""};
     const ht=hashTarget(location.hash); if(ht&&ht.cat) cat=ht.cat;
     render();
