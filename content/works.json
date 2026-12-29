@@ -77,20 +77,6 @@
    }
   },
   {
-   "image": "assets/works/egypt.jpg",
-   "video": "assets/works/egypt-tourism.mp4",
-   "cat": "edit",
-   "feat": false,
-   "ar": {
-    "t": "فيلم سياحي",
-    "d": "فيلم ترويجي عن السياحة في مصر: نافذة الطيارة والسحاب، حوش خان الخليلي، سما القاهرة بمناراتها، صورة قديمة لعيلة بأسلوب الفيلم، قاعة المتحف المصري الكبير بتمثالها، وواجهة بالمخطوطات والمسلة. المونتاج بينقل بين الماضي والحاضر بتصحيح ألوان دافي، والصورة القديمة محطوطة جوه إطار فيلمي. موجه للسائح ولحملات الترويج السياحي."
-   },
-   "en": {
-    "t": "Tourism film",
-    "d": "A promotional film about tourism in Egypt: an aircraft window and clouds, the Khan el-Khalili alley, the Cairo skyline with its minarets, an old family photo given a film look, the Grand Egyptian Museum hall with its statue, and a carved wall beside the obelisk. The edit moves between past and present on a warm grade, with the old photo framed like film. Aimed at visitors and at tourism promotion campaigns."
-   }
-  },
-  {
    "image": "assets/works/baha.jpg",
    "video": "assets/works/baha-invest.mp4",
    "cat": "ai",
@@ -506,6 +492,20 @@
    "en": {
     "t": "Feelings box",
     "d": "A 3D animated ad for a children's feelings box and in-person courses: the kids celebrate the end of exams, a family scene at home with the mother and children playing on the rug, then the feelings box opens onto face cards and coloured tickets reading \"athar\", \"idrak\" and \"baraa\". The film ties the school holiday to building a child's emotional intelligence, and closes on an invitation to book a course seat or order the box. The footage is AI-generated with soft light and pastel colour, cut vertical at a calm pace with text cards. Aimed at parents."
+   }
+  },
+  {
+   "image": "assets/works/egypt.jpg",
+   "video": "assets/works/egypt-tourism.mp4",
+   "cat": "edit",
+   "feat": false,
+   "ar": {
+    "t": "فيلم سياحي",
+    "d": "فيلم ترويجي عن السياحة في مصر: نافذة الطيارة والسحاب، حوش خان الخليلي، سما القاهرة بمناراتها، صورة قديمة لعيلة بأسلوب الفيلم، قاعة المتحف المصري الكبير بتمثالها، وواجهة بالمخطوطات والمسلة. المونتاج بينقل بين الماضي والحاضر بتصحيح ألوان دافي، والصورة القديمة محطوطة جوه إطار فيلمي. موجه للسائح ولحملات الترويج السياحي."
+   },
+   "en": {
+    "t": "Tourism film",
+    "d": "A promotional film about tourism in Egypt: an aircraft window and clouds, the Khan el-Khalili alley, the Cairo skyline with its minarets, an old family photo given a film look, the Grand Egyptian Museum hall with its statue, and a carved wall beside the obelisk. The edit moves between past and present on a warm grade, with the old photo framed like film. Aimed at visitors and at tourism promotion campaigns."
    }
   }
  ]

@@ -1,109 +1,203 @@
-/* ---- media guard: no right-click, no drag-to-save, no selection on the work ----
-   Casual friction only. Screenshots cannot be blocked, the watermark is the real cover. */
+/* Kareem Alaa — portfolio, direction 2 build
+   Content comes from the existing Pages CMS files in content/*.json
+   and media from assets/*, so the dashboard keeps working unchanged. */
+
+const BASE = "";               // content + assets root (site root)
+const WA = "201207537436";     // business WhatsApp
+
+/* ---- casual content protection: no right-click, no drag-save ---- */
 (function(){
   const isMedia=t=>!!t&&(t.tagName==="IMG"||t.tagName==="VIDEO"||t.tagName==="CANVAS");
-  const near=t=>!!t&&t.closest&&!!t.closest(".thumb,.portrait,.reel,video");
+  const near=t=>!!t&&t.closest&&!!t.closest(".thumb,.ph,.reelcard,.panel,.filmcard,dialog");
   document.addEventListener("contextmenu",e=>{if(isMedia(e.target)||near(e.target))e.preventDefault()},true);
   document.addEventListener("dragstart",e=>{if(isMedia(e.target)||near(e.target))e.preventDefault()},true);
-  document.addEventListener("selectstart",e=>{if(near(e.target))e.preventDefault()},true);
 })();
 
-let T={ar:{},en:{}}, REEL={}, WORKS=[], FILM={}, ABOUT={};
+/* ---- UI strings that are not in the CMS files ---- */
+const EXTRA={
+  ar:{
+    avail:"متاح لمشاريع جديدة", stat_years:"سنين خبرة", stat_works:"عمل منشور", stat_fields:"تخصصات: مونتاج · موشن · AI · تصوير · كتابة محتوى",
+    float_works:"عمل منشور", float_years:"سنين خبرة",
+    film_watch:"شاهد الفيلم بالصوت", film_full:"الفيلم كامل، بالصوت",
+    kicker_featured:"أعمال مختارة", featured_title:"شغل أفتخر بيه",
+    kicker_archive:"الأرشيف", kicker_services:"الخدمات",
+    all_work:"كل الأعمال", work_unit:"عمل", email:"البريد الإلكتروني",
+    cert_open:"افتح الشهادة", menu:"القائمة", close:"إغلاق"
+  },
+  en:{
+    avail:"Available for new projects", stat_years:"years of experience", stat_works:"published works", stat_fields:"specialisms: edit · motion · AI · filming · copywriting",
+    float_works:"published works", float_years:"years of experience",
+    film_watch:"watch the film with sound", film_full:"the full film, with sound",
+    kicker_featured:"Selected work", featured_title:"Work I'm proud of",
+    kicker_archive:"Archive", kicker_services:"Services",
+    all_work:"All work", work_unit:"works", email:"Email",
+    cert_open:"open the certificate", menu:"Menu", close:"Close"
+  }
+};
+
+let T={ar:{},en:{}}, WORKS=[], FILM={}, ABOUT={}, REEL={};
+let lang=localStorage.getItem("lang")||"ar", cat="all";
+const qs=new URLSearchParams(location.search);
+if(qs.get("lang")) lang=qs.get("lang");
+if(qs.get("palette")) document.documentElement.dataset.palette=qs.get("palette");
+document.body.dataset.film = qs.get("film")==="block" ? "block" : "hero";
+
+const asset=p=>{p=String(p||"").trim(); if(!p) return ""; if(/^(https?:)?\/\//.test(p)) return p; return BASE+p.replace(/^\.?\//,"");};
 const driveEmbed=u=>{u=String(u||"").trim();const m=u.match(/drive\.google\.com\/file\/d\/([-\w]{10,})/)||u.match(/[?&]id=([-\w]{10,})/);return (m&&/drive\.google/.test(u))?"https://drive.google.com/file/d/"+m[1]+"/preview":u};
-const asset=(p,dir)=>{p=String(p||"").trim();if(!p)return "";if(/^(https?:)?\/\//.test(p))return p;if(p.charAt(0)==="/")p=p.slice(1);return p.indexOf("assets/")===0?p:dir+p};
-let lang = localStorage.getItem("lang") || "ar", cat = "all";
-const TH=new URLSearchParams(location.search).get("theme");if(TH)document.documentElement.dataset.theme=TH;
-const LG=new URLSearchParams(location.search).get("lang");if(LG)lang=LG;
+const ytId=u=>{u=String(u||"").trim();const m=u.match(/shorts\/([-\w]{6,})/)||u.match(/[?&]v=([-\w]{6,})/)||u.match(/youtu\.be\/([-\w]{6,})/)||u.match(/embed\/([-\w]{6,})/);return m?m[1]:"";};
+
+const dlg=document.getElementById("dlg");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function cardHTML(w,i,n){
+  const play=!!(w.video||w.youtube);
+  const media=w.image
+    ? `<img src="${asset(w.image)}" alt="" loading="lazy">${w.video?'<video class="pv" muted loop playsinline preload="none" aria-hidden="true"></video>':''}<span class="wm" aria-hidden="true">K.A</span>${play?'<span class="play" aria-hidden="true">▶</span>':''}`
+    : `<div class="ph"><span>▶</span></div>`;
+  const inner=`<div class="thumb">${media}${n?`<span class="n">${n}</span>`:""}</div>
+    <div class="meta"><h3>${esc(w[lang].t)}</h3><span class="cat">${esc(T[lang][w.cat]||w.cat)}</span></div>`;
+  if(play) return `<button class="card" type="button" data-i="${i}">${inner}</button>`;
+  return w.link?`<a class="card" href="${esc(w.link)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="card">${inner}</div>`;
+}
+
+function panelHTML(w,i,cls,tall){
+  return `<button class="panel ${cls}${tall?" tall":""}" type="button" data-i="${i}">
+    <div class="shot"><img src="${asset(w.image)}" alt="" loading="lazy">${w.video?'<video class="pv" muted loop playsinline preload="none" aria-hidden="true"></video>':""}
+      <span class="wm" aria-hidden="true">K.A</span><span class="play" aria-hidden="true">▶</span></div>
+    <div><span class="cat">${esc(T[lang][w.cat]||w.cat)}</span>
+      <h3 style="margin-top:8px">${esc(w[lang].t)}</h3>
+      ${tall?`<p style="margin-top:8px">${esc(w[lang].d)}</p>`:""}
+    </div></button>`;
+}
+function miniHTML(w,i){
+  return `<button class="mini" type="button" data-i="${i}">
+    <div class="shot"><img src="${asset(w.image)}" alt="" loading="lazy">${w.video?'<video class="pv" muted loop playsinline preload="none" aria-hidden="true"></video>':""}</div>
+    <div><span class="cat">${esc(T[lang][w.cat]||w.cat)}</span><h3>${esc(w[lang].t)}</h3></div></button>`;
+}
+
 function render(){
-  const t = T[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
-  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
-  document.getElementById("lang").textContent = lang==="ar" ? "EN" : "عربي";
-  const mb=document.getElementById("menu");if(mb)mb.setAttribute("aria-label",lang==="ar"?"القائمة":"Menu");
-  const abImg=document.querySelector("[data-alt]");if(abImg)abImg.alt=t.alt_about;
-  const pImg=document.querySelector(".about-grid .portrait img");if(pImg&&ABOUT.photo)pImg.src=asset(ABOUT.photo,"assets/");
-  const fImg=document.querySelector("#filmbtn .thumb img");if(fImg&&FILM.film_poster)fImg.src=asset(FILM.film_poster,"assets/reel/");
-  document.title = lang==="ar" ? "كريم علاء | Kareem Alaa" : "Kareem Alaa | كريم علاء";
-  document.getElementById("reel").innerHTML = REEL.video ? `<video src="${asset(REEL.video,"assets/reel/")}" poster="${asset(REEL.poster,"assets/reel/")}" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true"></video>` : (REEL.embed ? `<iframe src="${REEL.embed}" allowfullscreen title="showreel"></iframe>` : `<div class="ph big"><span>▶</span><small>${t.reelph}</small></div>`);
-  const fs=document.getElementById("ftype"), sel=fs.selectedIndex>=0?fs.selectedIndex:0;
-  fs.innerHTML=t.types.map(x=>`<option>${x}</option>`).join(""); fs.selectedIndex=sel;
-  document.getElementById("filters").innerHTML = ["all","edit","motion","ai"]
-    .map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${t[c]}</button>`).join("");
-  const cardHTML=(w,i)=>{
-    const play = !!(w.video||w.youtube);
-    const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<video class="pv" muted loop playsinline preload="none" aria-hidden="true"></video>':''}<span class="wm" aria-hidden="true">K.A</span>${play?'<b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;
-    const inner = `<div class="thumb${play?' vid':''}">${media}</div><div class="meta"><em>${t[w.cat]}</em><h3>${w[lang].t}</h3><p>${w[lang].d}</p></div>`;
-    if(play) return `<button class="card${w.feat?" feat":""}" data-i="${i}">${inner}</button>`;
-    return w.link ? `<a class="card" href="${w.link}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card">${inner}</div>`;
-  };
-  const featList = WORKS.map((w,i)=>({w,i})).filter(o=>o.w.feat&&(cat==="all"||o.w.cat===cat));
-  const featHTML = featList.map(({w,i})=>cardHTML(w,i)).join("");
-  const featEl = document.getElementById("featured");
-  featEl.innerHTML = featHTML;
-  featEl.style.display = featHTML ? "" : "none";
-  featEl.classList.toggle("three", featList.length > 2);
-  featEl.classList.toggle("four", featList.length === 4);
-  document.getElementById("grid").innerHTML = WORKS.map((w,i)=>({w,i})).filter(o=>!o.w.feat&&(cat==="all"||o.w.cat===cat)).map(({w,i})=>cardHTML(w,i)).join("");
-  /*OLDGRID
-    const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;
-    const inner = `<div class="thumb">${media}</div><div class="meta"><em>${t[w.cat]}</em><h3>${w[lang].t}</h3><p>${w[lang].d}</p></div>`;
-    if(w.video) return `<button class="card" data-i="${i}">${inner}</button>`;
-    return w.link ? `<a class="card" href="${w.link}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card">${inner}</div>`;
-  }).join("");*/
-  document.querySelectorAll("#featured button.card, #grid button.card").forEach(b=>b.onclick=()=>openVideo(WORKS[b.dataset.i]));
-  if(matchMedia("(hover:hover) and (pointer:fine)").matches) document.querySelectorAll("button.card[data-i]").forEach(b=>{
-    const v=b.querySelector("video.pv"); if(!v) return;
-    b.addEventListener("mouseenter",()=>{ if(!v.src) v.src=asset(WORKS[b.dataset.i].video,"assets/works/"); v.classList.add("on"); v.play().catch(()=>{}); });
-    b.addEventListener("mouseleave",()=>{ v.pause(); v.classList.remove("on"); v.currentTime=0; });
+  const t=T[lang], x=EXTRA[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=t[e.dataset.t]; if(v!=null) e.textContent=v;});
+  document.querySelectorAll("[data-x]").forEach(e=>{const v=x[e.dataset.x]; if(v!=null) e.textContent=v;});
+  document.getElementById("lang").textContent=lang==="ar"?"EN":"عربي";
+  document.getElementById("menu").setAttribute("aria-label",x.menu);
+  dlg.querySelector(".x").setAttribute("aria-label",x.close);
+  document.querySelectorAll('[data-fill="works"]').forEach(e=>e.textContent=WORKS.length);
+  document.title=lang==="ar"?"كريم علاء | Kareem Alaa":"Kareem Alaa | كريم علاء";
+
+  /* film: hero card or its own block */
+  const heroVideo=document.getElementById("reelvideo");
+  const heroBtn=document.getElementById("reelbtn");
+  if(document.body.dataset.film==="block"){
+    const first=WORKS.find(w=>w.feat)||WORKS[0];
+    heroVideo.removeAttribute("src"); heroVideo.style.display="none";
+    let img=heroBtn.querySelector("img");
+    if(!img){img=document.createElement("img"); heroBtn.insertBefore(img,heroBtn.firstChild);}
+    img.style.display=""; img.src=asset(first.image); img.alt="";
+    heroBtn.dataset.i=WORKS.indexOf(first);
+    heroBtn.querySelector(".cap").innerHTML=`<span>${esc(first[lang].t)}</span>`;
+    const fv=document.getElementById("filmvideo");
+    if(!fv.getAttribute("src")){fv.poster=asset(FILM.hero_poster||""); fv.src=asset(FILM.hero_video||"");}
+  }else{
+    const img=heroBtn.querySelector("img"); if(img) img.remove();
+    heroVideo.style.display="";
+    if(!heroVideo.getAttribute("src")){heroVideo.poster=asset(FILM.hero_poster||""); heroVideo.src=asset(FILM.hero_video||"");}
+    heroBtn.removeAttribute("data-i");
+    heroBtn.querySelector(".cap").innerHTML=`<span>${esc(t.film_t)}</span> · <span>${esc(x.film_watch)}</span>`;
+  }
+
+  /* about */
+  const ap=document.getElementById("aboutphoto");
+  if(ABOUT.photo){ap.src=asset(ABOUT.photo);} ap.alt=t.alt_about||"";
+
+  /* form types */
+  const fs=document.getElementById("ftype"); const sel=fs.selectedIndex>=0?fs.selectedIndex:0;
+  fs.innerHTML=(t.types||[]).map(v=>`<option>${esc(v)}</option>`).join(""); fs.selectedIndex=sel;
+
+  /* filters */
+  document.getElementById("filters").innerHTML=["all","edit","motion","ai"]
+    .map(c=>`<button type="button" class="${c===cat?"on":""}" data-c="${c}">${esc(t[c])}</button>`).join("");
+
+  /* featured panels */
+  const feat=WORKS.map((w,i)=>({w,i})).filter(o=>o.w.feat&&(cat==="all"||o.w.cat===cat));
+  const fe=document.getElementById("featured");
+  if(!feat.length){fe.innerHTML="";fe.style.display="none";}
+  else{
+    fe.style.display="";
+    const [a,b,c,...rest]=feat;
+    let colA=a?panelHTML(a.w,a.i,"p1",true):"";
+    let colB=[b?panelHTML(b.w,b.i,"p2"):"", c?panelHTML(c.w,c.i,"p3"):""].join("");
+    let wide="";
+    if(rest.length===1){ wide=panelHTML(rest[0].w,rest[0].i,"p3 wide",false); }
+    else if(rest.length>1){ colA+=`<div class="panel p2"><div class="stack">${rest.map(o=>miniHTML(o.w,o.i)).join("")}</div></div>`; }
+    fe.innerHTML=`<div class="stack">${colA}</div><div class="stack">${colB}</div>${wide}`;
+  }
+
+  /* work grid */
+  const grid=WORKS.map((w,i)=>({w,i})).filter(o=>!o.w.feat&&(cat==="all"||o.w.cat===cat));
+  document.getElementById("grid").innerHTML=grid.map((o,n)=>cardHTML(o.w,o.i,String(n+1).padStart(2,"0"))).join("");
+
+  /* wire cards */
+  document.querySelectorAll("#featured [data-i], #grid [data-i]").forEach(el=>{
+    el.onclick=()=>openVideo(WORKS[Number(el.dataset.i)]);
   });
-  document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;render();setWorkHash()});
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+    document.querySelectorAll("[data-i]").forEach(el=>{
+      const v=el.querySelector("video.pv"); if(!v) return;
+      const w=WORKS[Number(el.dataset.i)];
+      el.addEventListener("mouseenter",()=>{ if(!v.getAttribute("src")&&w.video) v.src=asset(w.video); v.classList.add("on"); v.play().catch(()=>{}); });
+      el.addEventListener("mouseleave",()=>{ v.pause(); v.classList.remove("on"); try{v.currentTime=0}catch(e){} });
+    });
+  }
+  document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;render();setWorkHash();});
 }
-const FILM_EMBED="https://drive.google.com/file/d/1-pJxzWBAQ9TExLXJ7xM0W4c8gVDMx2rT/preview";
-function openEmbed(url,title){
-  const d=document.getElementById("dlg");
-  d.classList.add("film");
-  d.querySelector(".box").innerHTML=`<div class="pwrap"><iframe src="${url}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${title}"></iframe><span class="wm" aria-hidden="true">K.A</span></div><p>${title}</p>`;
-  d.showModal();
-}
-document.getElementById("filmbtn").onclick=()=>openEmbed(REEL.embed||FILM_EMBED,T[lang].film_t);
-const ytId=u=>{u=String(u||"").trim();const m=u.match(/shorts\/([-\w]{6,})/)||u.match(/[?&]v=([-\w]{6,})/)||u.match(/youtu\.be\/([-\w]{6,})/)||u.match(/embed\/([-\w]{6,})/);return m?m[1]:""};
+
+/* ---- dialogs ---- */
 function openVideo(w){
-  const d=document.getElementById("dlg");
-  d.classList.remove("film");
-  const box=d.querySelector(".box");
+  if(!w) return;
+  dlg.classList.remove("vert");
+  const box=dlg.querySelector(".box");
   if(w.video){
-    d.classList.remove("vert");
-    box.innerHTML=`<div class="pwrap"><video src="${asset(w.video,"assets/works/")}" controls controlsList="nodownload noplaybackrate" disablepictureinpicture autoplay playsinline webkit-playsinline preload="metadata"></video><span class="wm" aria-hidden="true">K.A</span></div><p>${w[lang].t}</p>`;
-    d.showModal();
-    const v=box.querySelector("video"); if(v){const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>{});}
+    box.innerHTML=`<div class="pwrap"><video src="${asset(w.video)}" controls controlsList="nodownload noplaybackrate" disablepictureinpicture autoplay playsinline preload="metadata"></video><span class="wm" aria-hidden="true">K.A</span></div><p>${esc(w[lang].t)}</p>`;
+    dlg.showModal();
+    const v=box.querySelector("video"); const pr=v&&v.play(); if(pr&&pr.catch)pr.catch(()=>{});
     return;
   }
   if(w.youtube){
-    const id=ytId(w.youtube);
-    if(!id) return;
-    d.classList.add("vert");
-    box.innerHTML=`<div class="pwrap"><iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="${w[lang].t}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="wm" aria-hidden="true">K.A</span></div><p>${w[lang].t}</p>`;
-    d.showModal();
+    const id=ytId(w.youtube); if(!id) return;
+    dlg.classList.add("vert");
+    box.innerHTML=`<div class="pwrap"><iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="${esc(w[lang].t)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="wm" aria-hidden="true">K.A</span></div><p>${esc(w[lang].t)}</p>`;
+    dlg.showModal();
   }
 }
-const dlg=document.getElementById("dlg");
+function openFilm(){
+  const box=dlg.querySelector(".box");
+  dlg.classList.remove("vert");
+  box.innerHTML=`<div class="pwrap"><iframe src="${REEL.embed||""}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${esc(T[lang].film_t)}"></iframe><span class="wm" aria-hidden="true">K.A</span></div><p>${esc(T[lang].film_t)}</p>`;
+  dlg.showModal();
+}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.classList.contains("x"))dlg.close()});
-dlg.addEventListener("close",()=>{dlg.querySelector(".box").innerHTML="";dlg.classList.remove("film");dlg.classList.remove("vert")});
-document.getElementById("lang").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("lang",lang);render()};
+dlg.addEventListener("close",()=>{dlg.querySelector(".box").innerHTML="";dlg.classList.remove("vert")});
+document.getElementById("reelbtn").onclick=e=>{
+  const i=e.currentTarget.dataset.i;
+  if(document.body.dataset.film==="block"&&i!==undefined&&i!==""){openVideo(WORKS[Number(i)]);return;}
+  openFilm();
+};
+document.getElementById("filmbtn2").onclick=openFilm;
 
-/* mobile menu */
+/* ---- language + menu ---- */
+document.getElementById("lang").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("lang",lang);render();};
 const navEl=document.getElementById("nav"), menuBtn=document.getElementById("menu"), headerEl=document.querySelector(".nav");
-function setMenu(open){headerEl.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",open?"true":"false")}
-menuBtn.onclick=e=>{e.stopPropagation();setMenu(!headerEl.classList.contains("open"))};
+function setMenu(open){headerEl.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",open?"true":"false");}
+menuBtn.onclick=e=>{e.stopPropagation();setMenu(!headerEl.classList.contains("open"));};
 navEl.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
-document.addEventListener("click",e=>{if(!e.target.closest(".nav"))setMenu(false)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
-matchMedia("(min-width:721px)").addEventListener("change",e=>{if(e.matches)setMenu(false)});
+document.addEventListener("click",e=>{if(!e.target.closest(".nav"))setMenu(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false);});
 
-/* section links: each section (and each work filter) has its own URL hash */
-const SECTIONS=["work","about","services","contact"];
-function headerH(){const h=document.querySelector(".nav");return h?Math.round(h.getBoundingClientRect().height):0}
+/* ---- section links: every section and every filter has its own hash ---- */
+const SECTIONS=["work","about","services","contact","featured-sec","film"];
 function hashTarget(h){
   const s=String(h||"").replace(/^#/,"");
   if(SECTIONS.indexOf(s)>-1) return {id:s,cat:s==="work"?"all":null};
@@ -111,81 +205,49 @@ function hashTarget(h){
   if(m) return {id:"work",cat:m[1]};
   return null;
 }
-function sectionTop(id){
-  const el=document.getElementById(id); if(!el) return null;
-  return Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY-headerH()-10));
-}
-function scrollToSection(id,behavior){
-  const y=sectionTop(id); if(y===null) return;
-  window.scrollTo({top:y,behavior:behavior||"smooth"});
-}
-let userScrolled=false, READY=false;
-["wheel","touchmove","keydown","mousedown"].forEach(ev=>window.addEventListener(ev,()=>{userScrolled=true},{passive:true}));
-function alignToHash(behavior,settleMs){
-  const t=hashTarget(location.hash); if(!t) return;
-  if(t.cat&&t.cat!==cat&&READY){cat=t.cat;render();}
-  scrollToSection(t.id,behavior);
-  if(!settleMs) return;
-  const until=Date.now()+settleMs;
-  userScrolled=false;
-  const fix=()=>{
-    if(userScrolled||Date.now()>until||!hashTarget(location.hash)) return;
-    const y=sectionTop(t.id);
-    if(y!==null&&Math.abs(y-window.scrollY)>2) window.scrollTo({top:y,behavior:"instant"});
-  };
-  let ro=null;
-  if(window.ResizeObserver){ro=new ResizeObserver(fix);ro.observe(document.body)}
-  const timer=setInterval(()=>{if(userScrolled||Date.now()>until){clearInterval(timer);if(ro)ro.disconnect();return}fix()},200);
-  setTimeout(fix,80);
-}
-function setWorkHash(){
-  const want = cat&&cat!=="all" ? "#work-"+cat : "#work";
-  if(location.hash!==want) history.replaceState(null,"",want);
-}
+const headerH=()=>{const h=document.querySelector(".nav");return h?Math.round(h.getBoundingClientRect().height):0;};
+function sectionTop(id){const el=document.getElementById(id);if(!el)return null;return Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY-headerH()-10));}
+function scrollToSection(id,behavior){const y=sectionTop(id);if(y===null)return;window.scrollTo({top:y,behavior:behavior||"smooth"});}
+function setWorkHash(){const want=cat&&cat!=="all"?"#work-"+cat:"#work";if(location.hash!==want)history.replaceState(null,"",want);}
+function alignToHash(behavior){const t=hashTarget(location.hash);if(!t)return;if(t.cat&&t.cat!==cat){cat=t.cat;render();}scrollToSection(t.id,behavior);}
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
   const t=hashTarget(a.getAttribute("href")); if(!t) return;
   a.addEventListener("click",e=>{
     e.preventDefault();
     if(t.cat&&t.cat!==cat){cat=t.cat;render();}
-    const want = t.cat&&t.cat!=="all" ? "#work-"+t.cat : "#"+t.id;
+    const want=t.cat&&t.cat!=="all"?"#work-"+t.cat:"#"+t.id;
     if(location.hash!==want) history.pushState(null,"",want);
-    setMenu(false);
-    scrollToSection(t.id,"smooth");
+    setMenu(false); scrollToSection(t.id,"smooth");
   });
 });
-let hashTimer=null;
-const onHashNav=()=>{clearTimeout(hashTimer);hashTimer=setTimeout(()=>alignToHash("smooth"),0)};
-window.addEventListener("hashchange",onHashNav);
-window.addEventListener("popstate",onHashNav);
-window.addEventListener("load",()=>{if(!userScrolled&&READY)alignToHash("instant",3000)});
+window.addEventListener("hashchange",()=>alignToHash("smooth"));
+window.addEventListener("popstate",()=>alignToHash("smooth"));
 
-async function boot(){
-  const S=["hero","about","services","contact","works","film"];
-  try{
-    const d=await Promise.all(S.map(n=>fetch("content/"+n+".json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("content/"+n+".json");return r.json()})));
-    const [hero,about,services,contact,works,film]=d;
-    ["ar","en"].forEach(l=>{T[l]=Object.assign({},hero[l],about[l],services[l],contact[l],works[l],film[l])});
-    WORKS=works.items||[];FILM=film;ABOUT=about;
-    REEL={embed:driveEmbed(film.embed),video:film.hero_video||"",poster:film.hero_poster||""};
-    const ht=hashTarget(location.hash); if(ht&&ht.cat) cat=ht.cat;
-    render();
-    READY=true;
-    alignToHash("instant",6000);
-  }catch(e){
-    console.error(e);
-    document.getElementById("top").insertAdjacentHTML("afterbegin",'<p style="padding:28px;text-align:center;font:inherit">تعذر تحميل محتوى الموقع.</p>');
-  }
-}
-boot();
-
-const cd=document.getElementById("cdlg"), cf=document.getElementById("cform");
-document.querySelectorAll("[data-open-form]").forEach(b=>b.onclick=()=>{document.getElementById("ferr").hidden=true;cd.showModal()});
-cd.addEventListener("click",e=>{if(e.target===cd||e.target.classList.contains("x"))cd.close()});
+/* ---- contact form -> WhatsApp ---- */
+const cf=document.getElementById("cform");
 cf.addEventListener("submit",e=>{
   e.preventDefault();
   const t=T[lang], n=cf.name.value.trim(), d=cf.details.value.trim(), er=document.getElementById("ferr");
-  if(!n||!d){er.textContent=t.f_err;er.hidden=false;return}
+  if(!n||!d){er.textContent=t.f_err;er.hidden=false;return;}
   er.hidden=true;
   const msg=`${t.wa_hi}\n${t.wa_n}: ${n}\n${t.wa_t}: ${cf.type.value}\n${t.wa_d}: ${d}`;
-  window.open("https://wa.me/201207537436?text="+encodeURIComponent(msg),"_blank","noopener");
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
 });
+
+/* ---- boot ---- */
+async function boot(){
+  const files=["hero","about","services","contact","works","film"];
+  try{
+    const data=await Promise.all(files.map(n=>fetch(BASE+"content/"+n+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(n);return r.json();})));
+    const [hero,about,services,contact,works,film]=data;
+    ["ar","en"].forEach(l=>{T[l]=Object.assign({},hero[l],about[l],services[l],contact[l],works[l],film[l]);});
+    WORKS=works.items||[]; ABOUT=about; FILM=film;    REEL={embed:driveEmbed(film.embed),video:film.hero_video||"",poster:film.hero_poster||""};
+    const ht=hashTarget(location.hash); if(ht&&ht.cat) cat=ht.cat;
+    render();
+    if(location.hash) setTimeout(()=>alignToHash("instant"),60);
+  }catch(err){
+    console.error(err);
+    document.getElementById("top").insertAdjacentHTML("afterbegin",'<p style="padding:28px;text-align:center">تعذر تحميل محتوى الموقع. / Could not load the site content.</p>');
+  }
+}
+boot();
