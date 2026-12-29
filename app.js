@@ -43,6 +43,7 @@ function render(){
   featEl.innerHTML = featHTML;
   featEl.style.display = featHTML ? "" : "none";
   featEl.classList.toggle("three", featList.length > 2);
+  featEl.classList.toggle("four", featList.length === 4);
   document.getElementById("grid").innerHTML = WORKS.map((w,i)=>({w,i})).filter(o=>!o.w.feat&&(cat==="all"||o.w.cat===cat)).map(({w,i})=>cardHTML(w,i)).join("");
   /*OLDGRID
     const media = w.image ? `<img src="${asset(w.image,"assets/works/")}" alt="" loading="lazy">${w.video?'<b class="play">▶</b>':''}` : `<div class="ph"><span>▶</span><small>${t.ph}</small></div>`;

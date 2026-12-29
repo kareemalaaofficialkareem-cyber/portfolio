@@ -479,6 +479,34 @@
     "t": "Vietnam reel — four destinations",
     "d": "A vertical offer reel for Vietnam built on four destinations. An aerial of a winding mountain road between farms, a motorbike on a dirt road, a market crowd in conical hats, boats on the river, and aerials of the city at sunset. On-screen text runs: four standout destinations, hotels, domestic flight tickets, guided tours, landmarks, closing on the price. The edit moves from one destination to the next on a single rhythm."
    }
+  },
+  {
+   "image": "assets/works/exam-nerves.jpg",
+   "video": "assets/works/exam-nerves.mp4",
+   "cat": "ai",
+   "feat": true,
+   "ar": {
+    "t": "رهبة الامتحان",
+    "d": "فيديو توعوي بأنيميشن 3D عن رهبة الامتحان عند الأطفال: بنت قاعدة في لجنة الامتحان والورق والأرقام بتطير حوالين راسها، وبيظهر ولد بجهاز بيقيس الخطر، والشرح بيمشي على اللي بيحصل في الجسم والعقل: دفعات قلب سريعة، نسيان مفاجئ، وإحساس إن الخطر أكبر من حجمه. بعدها بيقدّم حل عملي على خطوات: ٣ أنفاس عميقة، تركيز على الورقة اللي قدامك، وكارت نصايح قبل ما تقرأ ورقة الامتحان. اللقطات مولّدة بالذكاء الاصطناعي، والمونتاج عمودي بإيقاع سريع وكروت نصية واضحة. موجه للأطفال وأولياء الأمور على السوشيال."
+   },
+   "en": {
+    "t": "Exam nerves",
+    "d": "A 3D animated awareness video on exam nerves in children: a girl sits in the exam hall while papers and numbers fly around her head, a boy appears with a device that measures the danger, and the explainer walks through what happens in the body and mind: a racing heartbeat, sudden blanking, and a sense that the danger is bigger than it is. It then gives a practical fix in steps: three deep breaths, focus on the paper in front of you, and a card of tips before reading the exam sheet. The footage is AI-generated, cut vertical with a fast pace and clear text cards. Aimed at children and parents on social."
+   }
+  },
+  {
+   "image": "assets/works/feelings-box.jpg",
+   "video": "assets/works/feelings-box.mp4",
+   "cat": "ai",
+   "feat": false,
+   "ar": {
+    "t": "صندوق المشاعر",
+    "d": "إعلان بأنيميشن 3D لصندوق مشاعر تعليمي للأطفال وكورسات حضورية: الأطفال بيحتفلوا بخلاص الامتحانات، مشهد عائلي في البيت والأم والأطفال بيلعبوا على السجادة، وبعدها «صندوق المشاعر» بيتفتح على كروت وجوه وتذاكر ملوّنة مكتوب عليها «أثر» و«إدراك» و«براءة». الفيديو بيربط العطلة بفرصة لبناء الذكاء العاطفي عند الطفل، وبينتهي بدعوة لحجز مقعد في الكورسات أو طلب الصندوق. اللقطات مولّدة بالذكاء الاصطناعي بإضاءة ناعمة وألوان فاتحة، والمونتاج عمودي بإيقاع هادي وكروت نصية. موجه لأولياء الأمور."
+   },
+   "en": {
+    "t": "Feelings box",
+    "d": "A 3D animated ad for a children's feelings box and in-person courses: the kids celebrate the end of exams, a family scene at home with the mother and children playing on the rug, then the feelings box opens onto face cards and coloured tickets reading \"athar\", \"idrak\" and \"baraa\". The film ties the school holiday to building a child's emotional intelligence, and closes on an invitation to book a course seat or order the box. The footage is AI-generated with soft light and pastel colour, cut vertical at a calm pace with text cards. Aimed at parents."
+   }
   }
  ]
 }
